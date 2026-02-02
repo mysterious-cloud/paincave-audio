@@ -124,12 +124,12 @@ def process_region(
 
     # Apply master dry/wet envelope
     if "dry_wet" in master:
-        dry_wet = generate_envelope(master["dry_wet"], input_samples)
+        dry_wet = generate_envelope(master["dry_wet"], expected_samples)
         processed = audio * (1 - dry_wet) + processed * dry_wet
 
     # Apply master volume envelope
     if "volume" in master:
-        volume = generate_envelope(master["volume"], input_samples)
+        volume = generate_envelope(master["volume"], expected_samples)
         processed = processed * volume
 
     return processed
