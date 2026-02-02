@@ -6,4 +6,5 @@ dependencies = [
     "pedalboard>=0.9.0",
     "numpy>=1.24.0",
     "soundfile>=0.12.0",
+    "jsonschema>=4.20.0",
 ]
