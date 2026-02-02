@@ -867,28 +867,28 @@ These map directly to Pedalboard classes:
 
 ```bash
 # Apply tail transition (default)
-transition apply song.wav reverb_wash
+uv run src/cli.py apply song.wav reverb_wash
 
 # Apply head transition
-transition apply song.wav reverse_reverb_intro
+uv run src/cli.py apply song.wav reverse_reverb_intro
 
 # Apply both head and tail
-transition apply song.wav --head reverse_reverb_intro --tail reverb_wash
+uv run src/cli.py apply song.wav --head reverse_reverb_intro --tail reverb_wash
 
 # Override duration
-transition apply song.wav reverb_wash --duration 8
+uv run src/cli.py apply song.wav reverb_wash --duration 8
 
 # Specify output path
-transition apply song.wav reverb_wash -o song_final.wav
+uv run src/cli.py apply song.wav reverb_wash -o song_final.wav
 
 # Use custom preset file
-transition apply song.wav ./my_presets/custom.json
+uv run src/cli.py apply song.wav ./my_presets/custom.json
 ```
 
 ### 9.2 List Presets
 
 ```bash
-transition list
+uv run src/cli.py list
 
 # Output:
 # TAIL TRANSITIONS (outros):
@@ -912,51 +912,53 @@ transition list
 
 ```bash
 # Preview without saving
-transition preview song.wav reverb_wash
+uv run src/cli.py preview song.wav reverb_wash
 
 # Preview head transition
-transition preview song.wav reverse_reverb_intro
+uv run src/cli.py preview song.wav reverse_reverb_intro
 ```
 
 ### 9.4 Batch Processing
 
 ```bash
 # Apply to all WAVs in directory
-transition batch ./raw_songs/ reverb_wash -o ./processed/
+uv run src/cli.py batch ./raw_songs/ reverb_wash -o ./processed/
 
 # Apply head and tail to all
-transition batch ./raw/ --head gentle_fade_in --tail reverb_wash -o ./processed/
+uv run src/cli.py batch ./raw/ --head gentle_fade_in --tail reverb_wash -o ./processed/
 ```
 
 ### 9.5 VST Registry Commands
 
 ```bash
 # Scan for plugins
-transition vst scan
+uv run src/cli.py vst scan
 
 # List registered plugins
-transition vst list
+uv run src/cli.py vst list
 
 # Show plugin parameters
-transition vst show ValhallaRoom
+uv run src/cli.py vst show ValhallaRoom
 
 # Search plugins
-transition vst search reverb
-transition vst search --param decay
-
-# Export parameter template
-transition vst export ValhallaRoom -o valhalla_template.json
+uv run src/cli.py vst search reverb
+uv run src/cli.py vst search --param decay
 ```
 
 ### 9.6 Create New Preset
 
 ```bash
-# Create from template
-transition new my_custom_outro --region tail
-transition new my_custom_intro --region head
+# Create from blank template
+uv run src/cli.py new my_custom_outro
 
-# Creates ./presets/_custom/my_custom_outro.json
+# Choose a template
+uv run src/cli.py new my_intro --template head_fade
+uv run src/cli.py new my_outro --template tail_fade
+
+# Available templates: blank (default), head_fade, tail_fade
 ```
+
+Creates `presets/<name>.json` — edit the file to customize.
 
 ---
 
@@ -1256,7 +1258,7 @@ def instantiate_effect(config: dict, registry: VSTRegistry = None) -> dict:
         if plugin_info is None:
             raise ValueError(
                 f"Plugin '{plugin_name}' not found in registry. "
-                f"Run 'transition vst scan' first."
+                f"Run 'uv run src/cli.py vst scan' first."
             )
         
         if plugin_info.get("error"):
@@ -1704,7 +1706,7 @@ class VSTRegistry:
         if not path.exists():
             raise FileNotFoundError(
                 f"VST registry not found at {path}. "
-                f"Run 'transition vst scan' first."
+                f"Run 'uv run src/cli.py vst scan' first."
             )
         
         with open(path) as f:
@@ -2294,14 +2296,14 @@ This library provides:
 **Quick start:**
 ```bash
 # Scan your VSTs
-transition vst scan
+uv run src/cli.py vst scan
 
 # Apply a tail transition
-transition apply song.wav reverb_wash
+uv run src/cli.py apply song.wav reverb_wash
 
 # Apply head and tail
-transition apply song.wav --head reverse_reverb_intro --tail highpass_sweep_reverb
+uv run src/cli.py apply song.wav --head reverse_reverb_intro --tail highpass_sweep_reverb
 
 # Batch process
-transition batch ./songs/ reverb_wash -o ./processed/
+uv run src/cli.py batch ./songs/ reverb_wash -o ./processed/
 ```
