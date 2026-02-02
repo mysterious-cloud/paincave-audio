@@ -82,6 +82,34 @@ def cmd_batch(args):
     print(f"\nDone! Output: {output_dir}")
 
 
+def cmd_new(args):
+    import json
+    import re
+    from presets import PRESETS_DIR, validate_preset
+    from templates import scaffold_preset
+
+    name = args.name
+    if not re.match(r"^[a-z][a-z0-9_]*$", name):
+        print(f"Invalid preset name '{name}'. Use lowercase letters, numbers, underscores.")
+        sys.exit(1)
+
+    output_path = PRESETS_DIR / f"{name}.json"
+    if output_path.exists():
+        print(f"Preset already exists: {output_path}")
+        sys.exit(1)
+
+    preset = scaffold_preset(name, args.template)
+    validate_preset(preset)
+
+    with open(output_path, "w") as f:
+        json.dump(preset, f, indent=2)
+        f.write("\n")
+
+    print(f"Created {output_path}")
+    print(f"Template: {args.template}")
+    print(f"Edit the file to customize your transition.")
+
+
 def cmd_vst_scan(args):
     from vst_registry import VSTRegistry
 
@@ -217,6 +245,17 @@ def main():
     p_batch.add_argument("--duration", type=float, help="Override duration (seconds)")
     p_batch.add_argument("--chunk-size", type=int, help="Automation chunk size in samples")
     p_batch.set_defaults(func=cmd_batch)
+
+    # new
+    p_new = sub.add_parser("new", help="Create a new preset from a template")
+    p_new.add_argument("name", help="Preset name (lowercase, underscores)")
+    p_new.add_argument(
+        "--template",
+        default="blank",
+        choices=["blank", "head_fade", "tail_fade"],
+        help="Template to start from (default: blank)",
+    )
+    p_new.set_defaults(func=cmd_new)
 
     # vst
     p_vst = sub.add_parser("vst", help="VST plugin registry")
