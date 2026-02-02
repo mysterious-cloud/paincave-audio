@@ -1,0 +1,19 @@
+{
+  "name": "filter_sweep_intro",
+  "description": "Low to high filter sweep — classic EDM intro",
+  "region": "head",
+  "duration": { "default_seconds": 4, "min_seconds": 2, "max_seconds": 8 },
+  "processing": { "chunk_samples": 256 },
+  "effects": [
+    {
+      "type": "LowpassFilter",
+      "params": { "cutoff_frequency_hz": 200 },
+      "automation": {
+        "cutoff_frequency_hz": { "start": 200, "end": 20000, "curve": "exponential" }
+      }
+    }
+  ],
+  "master": {
+    "volume": { "start": 0.7, "end": 1.0, "curve": "ease_out" }
+  }
+}

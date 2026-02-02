@@ -1,0 +1,10 @@
+{
+  "name": "clean_fadeout",
+  "description": "Simple volume fadeout, no effects",
+  "region": "tail",
+  "duration": { "default_seconds": 3, "min_seconds": 1, "max_seconds": 10 },
+  "effects": [],
+  "master": {
+    "volume": { "start": 1.0, "end": 0.0, "curve": "exponential" }
+  }
+}

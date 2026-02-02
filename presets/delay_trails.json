@@ -1,0 +1,23 @@
+{
+  "name": "delay_trails",
+  "description": "Echoes build and fade into silence",
+  "region": "tail",
+  "duration": { "default_seconds": 8, "min_seconds": 4, "max_seconds": 15 },
+  "effects": [
+    {
+      "type": "Delay",
+      "params": { "delay_seconds": 0.375, "feedback": 0.5, "mix": 0.0 },
+      "automation": {
+        "mix": { "start": 0.0, "end": 0.7, "curve": "linear" },
+        "feedback": { "start": 0.5, "end": 0.85, "curve": "linear" }
+      }
+    },
+    {
+      "type": "Reverb",
+      "params": { "room_size": 0.6, "wet_level": 0.3 }
+    }
+  ],
+  "master": {
+    "volume": { "start": 1.0, "end": 0.0, "curve": "exponential", "delay": 0.3, "duration": 0.7 }
+  }
+}

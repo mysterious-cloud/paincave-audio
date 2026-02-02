@@ -1,0 +1,23 @@
+{
+  "name": "highpass_sweep_reverb",
+  "description": "HPF sweeps up while reverb fades in — classic EDM outro",
+  "region": "tail",
+  "duration": { "default_seconds": 6, "min_seconds": 3, "max_seconds": 12 },
+  "effects": [
+    {
+      "type": "HighpassFilter",
+      "params": { "cutoff_frequency_hz": 20 },
+      "automation": {
+        "cutoff_frequency_hz": { "start": 20, "end": 3000, "curve": "exponential" }
+      }
+    },
+    {
+      "type": "Reverb",
+      "params": { "room_size": 0.85, "damping": 0.3, "wet_level": 0.8 }
+    }
+  ],
+  "master": {
+    "dry_wet": { "start": 0.0, "end": 0.9, "curve": "s_curve" },
+    "volume": { "start": 1.0, "end": 0.0, "curve": "ease_out" }
+  }
+}

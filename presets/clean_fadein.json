@@ -1,0 +1,10 @@
+{
+  "name": "clean_fadein",
+  "description": "Simple volume fade in, no effects",
+  "region": "head",
+  "duration": { "default_seconds": 2, "min_seconds": 0.5, "max_seconds": 8 },
+  "effects": [],
+  "master": {
+    "volume": { "start": 0.0, "end": 1.0, "curve": "s_curve" }
+  }
+}

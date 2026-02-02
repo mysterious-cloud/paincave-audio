@@ -1,0 +1,9 @@
+[project]
+name = "paincave-audio-editor"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pedalboard>=0.9.0",
+    "numpy>=1.24.0",
+    "soundfile>=0.12.0",
+]

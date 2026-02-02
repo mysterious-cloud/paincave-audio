@@ -1,0 +1,33 @@
+{
+  "name": "underwater_surface",
+  "description": "Emerge from underwater — muffled to clear",
+  "region": "head",
+  "duration": { "default_seconds": 5, "min_seconds": 2, "max_seconds": 10 },
+  "processing": { "chunk_samples": 256 },
+  "effects": [
+    {
+      "type": "LowpassFilter",
+      "params": { "cutoff_frequency_hz": 400 },
+      "automation": {
+        "cutoff_frequency_hz": { "start": 400, "end": 18000, "curve": "exponential" }
+      }
+    },
+    {
+      "type": "Reverb",
+      "params": { "room_size": 0.7, "wet_level": 0.5 },
+      "automation": {
+        "wet_level": { "start": 0.7, "end": 0.1, "curve": "linear" }
+      }
+    },
+    {
+      "type": "Chorus",
+      "params": { "rate_hz": 0.5, "depth": 0.3, "mix": 0.3 },
+      "automation": {
+        "mix": { "start": 0.5, "end": 0.0, "curve": "linear" }
+      }
+    }
+  ],
+  "master": {
+    "volume": { "start": 0.6, "end": 1.0, "curve": "s_curve" }
+  }
+}

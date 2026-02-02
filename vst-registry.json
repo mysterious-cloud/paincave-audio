@@ -1,0 +1,1444 @@
+{
+  "version": "1.0",
+  "indexed_at": "2026-02-02T13:07:08.779673+00:00",
+  "plugins": {
+    "ARP 2600 V3": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ARP 2600 V3.vst3",
+      "type": "vst3",
+      "category": "other",
+      "instrument": true
+    },
+    "Acid V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Acid V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Addictive Drums 2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Addictive Drums 2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Analog Lab V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Analog Lab V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Aparillo": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Aparillo.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Atlas": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Atlas.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Augmented BRASS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Augmented BRASS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Augmented GRAND PIANO": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Augmented GRAND PIANO.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Augmented MALLETS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Augmented MALLETS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Augmented STRINGS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Augmented STRINGS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Augmented VOICES": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Augmented VOICES.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Augmented WOODWINDS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Augmented WOODWINDS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "B-3 V2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/B-3 V2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "BBC Symphony Orchestra": {
+      "path": "/Library/Audio/Plug-Ins/VST3/BBC Symphony Orchestra.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Battery 4": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Battery 4.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Beatmaker": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Beatmaker.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "BigKick": {
+      "path": "/Library/Audio/Plug-Ins/VST3/BigKick.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Borsta": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Borsta.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "CMI V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/CMI V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "CP-70 V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/CP-70 V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "CS-80 V4": {
+      "path": "/Library/Audio/Plug-Ins/VST3/CS-80 V4.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "CZ V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/CZ V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Choral": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Choral.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Chorus JUN-6": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Chorus JUN-6.vst3",
+      "type": "vst3",
+      "category": "modulation"
+    },
+    "Co-Producer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Co-Producer.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Crystalline": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Crystalline.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Dear Reality Exoverb MICRO": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Dear Reality Exoverb MICRO.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "Dear Reality Exoverb": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Dear Reality Exoverb.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "DeniseNoize2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/DeniseNoize2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Dirt": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Dirt.vst3",
+      "type": "vst3",
+      "category": "distortion"
+    },
+    "Dist COLDFIRE": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Dist COLDFIRE.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Diva": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Diva.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Drawmer S73": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Drawmer S73.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "DrumComputer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/DrumComputer.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Effectrix2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Effectrix2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Efx FRAGMENTS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Efx FRAGMENTS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Efx REFRACT": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Efx REFRACT.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "FM8": {
+      "path": "/Library/Audio/Plug-Ins/VST3/FM8.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Farfisa V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Farfisa V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Fathoms": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Fathoms.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Filter MS-20": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Filter MS-20.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "Flair": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Flair.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Flash": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Flash.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Fosfat": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Fosfat.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Freak": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Freak.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "FundamentalBass": {
+      "path": "/Library/Audio/Plug-Ins/VST3/FundamentalBass.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Guitar Rig 6": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Guitar Rig 6.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Hive": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Hive.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Imagine": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Imagine.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Jun-6 V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Jun-6 V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Jup-8 V4": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Jup-8 V4.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "KORG MS-20 V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/KORG MS-20 V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Kick 2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Kick 2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Kontakt 7": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Kontakt 7.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Kontakt": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Kontakt.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "LABS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/LABS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Life DAW Recorder": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Life DAW Recorder.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Life": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Life.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "MIDI Guitar 3": {
+      "path": "/Library/Audio/Plug-Ins/VST3/MIDI Guitar 3.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "MODO BASS 2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/MODO BASS 2.vst3",
+      "type": "vst3",
+      "category": "modulation"
+    },
+    "MODO DRUM": {
+      "path": "/Library/Audio/Plug-Ins/VST3/MODO DRUM.vst3",
+      "type": "vst3",
+      "category": "modulation"
+    },
+    "Massive X": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Massive X.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Massive": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Massive.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Matrix-12 V2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Matrix-12 V2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Mellotron V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Mellotron V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Mini V4": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Mini V4.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "MiniBrute V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/MiniBrute V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "MiniFreak V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/MiniFreak V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "MiniMetersServer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/MiniMetersServer.vst3",
+      "type": "vst3",
+      "category": "utility"
+    },
+    "Mix DRUMS": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Mix DRUMS.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "NeuralNote": {
+      "path": "/Library/Audio/Plug-Ins/VST3/NeuralNote.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Clipper": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Clipper.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Compressor": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Compressor.vst3",
+      "type": "vst3",
+      "category": "compressor"
+    },
+    "Neutron 5 Density": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Density.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Equalizer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Equalizer.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "Neutron 5 Exciter": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Exciter.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Gate": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Gate.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Phase": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Phase.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Sculptor": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Sculptor.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Transient Shaper": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Transient Shaper.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Unmask": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Unmask.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5 Visual Mixer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5 Visual Mixer.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Neutron 5": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Neutron 5.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Noises": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Noises.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "OP-Xa V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/OP-Xa V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Obscurium": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Obscurium.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Oddity3": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Oddity3.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Ozone 11 Elements": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Ozone 11 Elements.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Ozone 11": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Ozone 11.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Parallel Aggressor": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Parallel Aggressor.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "ParallelAggressor": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ParallelAggressor.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Parallels": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Parallels.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Pastfabric": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Pastfabric.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Phasis": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Phasis.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Pigments": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Pigments.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "PitchDrift": {
+      "path": "/Library/Audio/Plug-Ins/VST3/PitchDrift.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Pivot": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Pivot.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Prophet-5 V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Prophet-5 V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Prophet-VS V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Prophet-VS V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Pure LoFi": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Pure LoFi.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "RX 11 De-click": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RX 11 De-click.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "RX 11 De-clip": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RX 11 De-clip.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "RX 11 De-hum": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RX 11 De-hum.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "RX 11 De-reverb": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RX 11 De-reverb.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "RX 11 Repair Assistant": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RX 11 Repair Assistant.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "RX 11 Voice De-noise": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RX 11 Voice De-noise.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Raum": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Raum.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Reaktor 6": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Reaktor 6.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Reason Rack Plugin": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Reason Rack Plugin.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Repro-1": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Repro-1.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "RipLink": {
+      "path": "/Library/Audio/Plug-Ins/VST3/RipLink.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Rum": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Rum.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SEM V2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SEM V2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SQ80 V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SQ80 V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Sala": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Sala.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Saturation Knob": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Saturation Knob.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Scaler 3 Audio": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Scaler 3 Audio.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Scaler 3": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Scaler 3.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Scaler Detector Audio": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Scaler Detector Audio.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Scaler Detector": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Scaler Detector.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Scaler2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Scaler2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "ScalerAudio2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ScalerAudio2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Seqund": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Seqund.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "Serum": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Serum.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Serum2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Serum2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SerumFX": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SerumFX.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "ShaperBox 3": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ShaperBox 3.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Skaka": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Skaka.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Slammer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Slammer.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Smooth Operator Pro": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Smooth Operator Pro.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Smooth Operator": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Smooth Operator.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SmoothOperator": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SmoothOperator.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Snapback": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Snapback.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Spaced Out": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Spaced Out.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "SpacedOut": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SpacedOut.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "Speakers": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Speakers.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Splice INSTRUMENT": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Splice INSTRUMENT.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SpliceBridge": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SpliceBridge.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SubLabXL": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SubLabXL.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Super 8": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Super 8.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "SyndtSphere": {
+      "path": "/Library/Audio/Plug-Ins/VST3/SyndtSphere.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Synthi V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Synthi V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Synthx V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Synthx V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "TAIP": {
+      "path": "/Library/Audio/Plug-Ins/VST3/TAIP.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "TEOTE": {
+      "path": "/Library/Audio/Plug-Ins/VST3/TEOTE.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "TSAR-1R Reverb": {
+      "path": "/Library/Audio/Plug-Ins/VST3/TSAR-1R Reverb.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "Tape MELLO-FI": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Tape MELLO-FI.vst3",
+      "type": "vst3",
+      "category": "delay"
+    },
+    "Texturize": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Texturize.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "ThingsCrusher": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ThingsCrusher.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Trackspacer25": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Trackspacer25.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "Transient Master": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Transient Master.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Tube Delay": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Tube Delay.vst3",
+      "type": "vst3",
+      "category": "delay"
+    },
+    "VISION 4X": {
+      "path": "/Library/Audio/Plug-Ins/VST3/VISION 4X.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "VOX Continental V2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/VOX Continental V2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "ValhallaDelay": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaDelay.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "ValhallaFutureVerb": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaFutureVerb.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "ValhallaPlate": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaPlate.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "ValhallaRoom": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaRoom.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "ValhallaShimmer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaShimmer.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "ValhallaSpaceModulator": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaSpaceModulator.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "ValhallaSupermassive": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaSupermassive.vst3",
+      "type": "vst3",
+      "category": "reverb",
+      "parameters": {
+        "mix": {
+          "min": 0.0,
+          "max": 100.0,
+          "default": 0.5
+        },
+        "delaysync": {
+          "min": null,
+          "max": null,
+          "default": 0.25
+        },
+        "delaynote": {
+          "min": null,
+          "max": null,
+          "default": 0.2857142984867096
+        },
+        "delay_ms": {
+          "min": 0.0,
+          "max": 2000.0,
+          "default": 300.0
+        },
+        "delaywarp": {
+          "min": 0.0,
+          "max": 100.0,
+          "default": 83.0
+        },
+        "clear": {
+          "min": null,
+          "max": null,
+          "default": 1.0
+        },
+        "feedback": {
+          "min": 0.0,
+          "max": 100.0,
+          "default": 60
+        },
+        "density": {
+          "min": 0.0,
+          "max": 100.0,
+          "default": 50.0
+        },
+        "width": {
+          "min": -100.0,
+          "max": 100.0,
+          "default": 1.0
+        },
+        "lowcut": {
+          "min": 10.0,
+          "max": 2000.0,
+          "default": 0.0
+        },
+        "highcut": {
+          "min": 200.0,
+          "max": 20000.0,
+          "default": 1.0
+        },
+        "modrate": {
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.27383410930633545
+        },
+        "moddepth": {
+          "min": 0.0,
+          "max": 100.0,
+          "default": 0.5
+        },
+        "mode": {
+          "min": null,
+          "max": null,
+          "default": 0.0416666679084301
+        },
+        "reserved1": {
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "reserved2": {
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "reserved3": {
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "reserved4": {
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0
+        },
+        "bypass": {
+          "min": false,
+          "max": true,
+          "default": 0.0
+        }
+      }
+    },
+    "ValhallaVintageVerb": {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaVintageVerb.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "Verv": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Verv.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "VinylStrip": {
+      "path": "/Library/Audio/Plug-Ins/VST3/VinylStrip.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "VocalSynth 2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/VocalSynth 2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Vocoder V": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Vocoder V.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "Walls": {
+      "path": "/Library/Audio/Plug-Ins/VST3/Walls.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "WaveShell1-VST3 16.7": {
+      "path": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 16.7.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "XO": {
+      "path": "/Library/Audio/Plug-Ins/VST3/XO.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "bx_subfilter": {
+      "path": "/Library/Audio/Plug-Ins/VST3/bx_subfilter.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "dearVR MIX": {
+      "path": "/Library/Audio/Plug-Ins/VST3/dearVR MIX.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "dearVR PRO 2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/dearVR PRO 2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "dearVR music": {
+      "path": "/Library/Audio/Plug-Ins/VST3/dearVR music.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "dearVR pro": {
+      "path": "/Library/Audio/Plug-Ins/VST3/dearVR pro.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "entropyeq": {
+      "path": "/Library/Audio/Plug-Ins/VST3/entropyeq.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "fast-balancer": {
+      "path": "/Library/Audio/Plug-Ins/VST3/fast-balancer.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "proximityeq": {
+      "path": "/Library/Audio/Plug-Ins/VST3/proximityeq.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "smartEQ3": {
+      "path": "/Library/Audio/Plug-Ins/VST3/smartEQ3.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "smartEQ4": {
+      "path": "/Library/Audio/Plug-Ins/VST3/smartEQ4.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "smartcomp": {
+      "path": "/Library/Audio/Plug-Ins/VST3/smartcomp.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "smartreverb": {
+      "path": "/Library/Audio/Plug-Ins/VST3/smartreverb.vst3",
+      "type": "vst3",
+      "category": "reverb"
+    },
+    "soothe2": {
+      "path": "/Library/Audio/Plug-Ins/VST3/soothe2.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "theRiser": {
+      "path": "/Library/Audio/Plug-Ins/VST3/theRiser.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "uaudio_capitol_chambers": {
+      "path": "/Library/Audio/Plug-Ins/VST3/uaudio_capitol_chambers.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "uaudio_paradise_guitar_studio": {
+      "path": "/Library/Audio/Plug-Ins/VST3/uaudio_paradise_guitar_studio.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "uaudio_pultec_eqp-1a": {
+      "path": "/Library/Audio/Plug-Ins/VST3/uaudio_pultec_eqp-1a.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "uaudio_pultec_hlf-3c": {
+      "path": "/Library/Audio/Plug-Ins/VST3/uaudio_pultec_hlf-3c.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "uaudio_pultec_meq-5": {
+      "path": "/Library/Audio/Plug-Ins/VST3/uaudio_pultec_meq-5.vst3",
+      "type": "vst3",
+      "category": "eq"
+    },
+    "uaudio_sound_city_studios": {
+      "path": "/Library/Audio/Plug-Ins/VST3/uaudio_sound_city_studios.vst3",
+      "type": "vst3",
+      "category": "other"
+    },
+    "DrumComputer MidiFX": {
+      "path": "/Library/Audio/Plug-Ins/Components/DrumComputer MidiFX.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Khords": {
+      "path": "/Library/Audio/Plug-Ins/Components/Khords.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MAGC": {
+      "path": "/Library/Audio/Plug-Ins/Components/MAGC.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MAnalyzer": {
+      "path": "/Library/Audio/Plug-Ins/Components/MAnalyzer.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MAutoPitch": {
+      "path": "/Library/Audio/Plug-Ins/Components/MAutoPitch.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MAutopan": {
+      "path": "/Library/Audio/Plug-Ins/Components/MAutopan.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MBandPass": {
+      "path": "/Library/Audio/Plug-Ins/Components/MBandPass.component",
+      "type": "audio_unit",
+      "category": "eq"
+    },
+    "MBitFun": {
+      "path": "/Library/Audio/Plug-Ins/Components/MBitFun.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MCCGenerator": {
+      "path": "/Library/Audio/Plug-Ins/Components/MCCGenerator.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MChannelMatrix": {
+      "path": "/Library/Audio/Plug-Ins/Components/MChannelMatrix.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MCharmVerb": {
+      "path": "/Library/Audio/Plug-Ins/Components/MCharmVerb.component",
+      "type": "audio_unit",
+      "category": "reverb"
+    },
+    "MComb": {
+      "path": "/Library/Audio/Plug-Ins/Components/MComb.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MCompressor": {
+      "path": "/Library/Audio/Plug-Ins/Components/MCompressor.component",
+      "type": "audio_unit",
+      "category": "compressor"
+    },
+    "MConvolutionEZ": {
+      "path": "/Library/Audio/Plug-Ins/Components/MConvolutionEZ.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MEqualizer": {
+      "path": "/Library/Audio/Plug-Ins/Components/MEqualizer.component",
+      "type": "audio_unit",
+      "category": "eq"
+    },
+    "MFlanger": {
+      "path": "/Library/Audio/Plug-Ins/Components/MFlanger.component",
+      "type": "audio_unit",
+      "category": "modulation"
+    },
+    "MFreeformPhase": {
+      "path": "/Library/Audio/Plug-Ins/Components/MFreeformPhase.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MFreqShifter": {
+      "path": "/Library/Audio/Plug-Ins/Components/MFreqShifter.component",
+      "type": "audio_unit",
+      "category": "eq"
+    },
+    "MIDI Guitar 2": {
+      "path": "/Library/Audio/Plug-Ins/Components/MIDI Guitar 2.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MLoudnessAnalyzer": {
+      "path": "/Library/Audio/Plug-Ins/Components/MLoudnessAnalyzer.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MMetronome": {
+      "path": "/Library/Audio/Plug-Ins/Components/MMetronome.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MNoiseGenerator": {
+      "path": "/Library/Audio/Plug-Ins/Components/MNoiseGenerator.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MNotepad": {
+      "path": "/Library/Audio/Plug-Ins/Components/MNotepad.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MOscillator": {
+      "path": "/Library/Audio/Plug-Ins/Components/MOscillator.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MOscilloscope": {
+      "path": "/Library/Audio/Plug-Ins/Components/MOscilloscope.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MPhaser": {
+      "path": "/Library/Audio/Plug-Ins/Components/MPhaser.component",
+      "type": "audio_unit",
+      "category": "modulation"
+    },
+    "MRatio": {
+      "path": "/Library/Audio/Plug-Ins/Components/MRatio.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MRatioMB": {
+      "path": "/Library/Audio/Plug-Ins/Components/MRatioMB.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MRecorder": {
+      "path": "/Library/Audio/Plug-Ins/Components/MRecorder.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MRingModulator": {
+      "path": "/Library/Audio/Plug-Ins/Components/MRingModulator.component",
+      "type": "audio_unit",
+      "category": "modulation"
+    },
+    "MSaturator": {
+      "path": "/Library/Audio/Plug-Ins/Components/MSaturator.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MSpectralPan": {
+      "path": "/Library/Audio/Plug-Ins/Components/MSpectralPan.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MStereoExpander": {
+      "path": "/Library/Audio/Plug-Ins/Components/MStereoExpander.component",
+      "type": "audio_unit",
+      "category": "utility"
+    },
+    "MStereoScope": {
+      "path": "/Library/Audio/Plug-Ins/Components/MStereoScope.component",
+      "type": "audio_unit",
+      "category": "utility"
+    },
+    "MTremolo": {
+      "path": "/Library/Audio/Plug-Ins/Components/MTremolo.component",
+      "type": "audio_unit",
+      "category": "modulation"
+    },
+    "MTuner": {
+      "path": "/Library/Audio/Plug-Ins/Components/MTuner.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MUtility": {
+      "path": "/Library/Audio/Plug-Ins/Components/MUtility.component",
+      "type": "audio_unit",
+      "category": "utility"
+    },
+    "MVibrato": {
+      "path": "/Library/Audio/Plug-Ins/Components/MVibrato.component",
+      "type": "audio_unit",
+      "category": "modulation"
+    },
+    "MWaveFolder": {
+      "path": "/Library/Audio/Plug-Ins/Components/MWaveFolder.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "MWaveShaper": {
+      "path": "/Library/Audio/Plug-Ins/Components/MWaveShaper.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Obscurium MidiFX": {
+      "path": "/Library/Audio/Plug-Ins/Components/Obscurium MidiFX.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Radio": {
+      "path": "/Library/Audio/Plug-Ins/Components/Radio.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Scaler 3 Control": {
+      "path": "/Library/Audio/Plug-Ins/Components/Scaler 3 Control.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Scaler Detector Control": {
+      "path": "/Library/Audio/Plug-Ins/Components/Scaler Detector Control.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "ScalerControl2": {
+      "path": "/Library/Audio/Plug-Ins/Components/ScalerControl2.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Syntakt": {
+      "path": "/Library/Audio/Plug-Ins/Components/Syntakt.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "TH-U": {
+      "path": "/Library/Audio/Plug-Ins/Components/TH-U.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "ThingsFlipEQ": {
+      "path": "/Library/Audio/Plug-Ins/Components/ThingsFlipEQ.component",
+      "type": "audio_unit",
+      "category": "eq"
+    },
+    "ThingsTexture": {
+      "path": "/Library/Audio/Plug-Ins/Components/ThingsTexture.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "TypeA": {
+      "path": "/Library/Audio/Plug-Ins/Components/TypeA.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "TypeB": {
+      "path": "/Library/Audio/Plug-Ins/Components/TypeB.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "ValhallaRoomAU64": {
+      "path": "/Library/Audio/Plug-Ins/Components/ValhallaRoomAU64.component",
+      "type": "audio_unit",
+      "category": "reverb"
+    },
+    "ValhallaShimmerAU64": {
+      "path": "/Library/Audio/Plug-Ins/Components/ValhallaShimmerAU64.component",
+      "type": "audio_unit",
+      "category": "reverb"
+    },
+    "ValhallaVintageVerbAU64": {
+      "path": "/Library/Audio/Plug-Ins/Components/ValhallaVintageVerbAU64.component",
+      "type": "audio_unit",
+      "category": "reverb"
+    },
+    "WaveShell1-AU 16.7": {
+      "path": "/Library/Audio/Plug-Ins/Components/WaveShell1-AU 16.7.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5AUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5AUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5ClipperAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5ClipperAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5CompressorAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5CompressorAUHook.component",
+      "type": "audio_unit",
+      "category": "compressor"
+    },
+    "iZNeutron5DensityAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5DensityAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5EqualizerAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5EqualizerAUHook.component",
+      "type": "audio_unit",
+      "category": "eq"
+    },
+    "iZNeutron5ExciterAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5ExciterAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5GateAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5GateAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5PhaseAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5PhaseAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5SculptorAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5SculptorAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5TransientShaperAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5TransientShaperAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5UnmaskAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5UnmaskAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZNeutron5VisualMixerAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZNeutron5VisualMixerAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZOzone11AUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZOzone11AUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZOzone11ElementsAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZOzone11ElementsAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZRX11De-clickAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZRX11De-clickAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZRX11De-clipAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZRX11De-clipAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZRX11De-humAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZRX11De-humAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZRX11De-reverbAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZRX11De-reverbAUHook.component",
+      "type": "audio_unit",
+      "category": "reverb"
+    },
+    "iZRX11RepairAssistantAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZRX11RepairAssistantAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZRX11VoiceDe-noiseAUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZRX11VoiceDe-noiseAUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "iZVocalSynth2AUHook": {
+      "path": "/Library/Audio/Plug-Ins/Components/iZVocalSynth2AUHook.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "kHs Trance Gate": {
+      "path": "/Library/Audio/Plug-Ins/Components/kHs Trance Gate.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "kHs Transient Shaper": {
+      "path": "/Library/Audio/Plug-Ins/Components/kHs Transient Shaper.component",
+      "type": "audio_unit",
+      "category": "other"
+    },
+    "Tela": {
+      "path": "/Users/mcyze/Library/Audio/Plug-Ins/Components/Tela.component",
+      "type": "audio_unit",
+      "category": "other"
+    }
+  }
+}

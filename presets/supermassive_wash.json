@@ -1,0 +1,20 @@
+{
+  "name": "supermassive_wash",
+  "description": "Valhalla Supermassive hall wash — massive reverb fadeout",
+  "region": "tail",
+  "duration": { "default_seconds": 8, "min_seconds": 3, "max_seconds": 20 },
+  "processing": { "pad_seconds": 6.0 },
+  "effects": [
+    {
+      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaSupermassive.vst3",
+      "params": {},
+      "automation": {
+        "mix": { "start": 0, "end": 100, "curve": "s_curve" },
+        "width": { "start": 100, "end": 0, "curve": "linear" }
+      }
+    }
+  ],
+  "master": {
+    "volume": { "start": 1.0, "end": 0.0, "curve": "logarithmic" }
+  }
+}
