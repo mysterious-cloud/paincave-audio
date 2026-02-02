@@ -49,6 +49,12 @@
           "maximum": 4096,
           "default": 512,
           "description": "Automation resolution in samples"
+        },
+        "pad_seconds": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.0,
+          "description": "Silence padding in seconds for effect build/decay"
         }
       }
     },
