@@ -111,13 +111,14 @@ def process_region(
     else:
         raise ValueError(f"Unknown processing mode: {mode}")
 
-    # Guard: effects may produce longer output (reverb/delay tails)
-    input_samples = audio.shape[1]
-    if processed.shape[1] > input_samples:
-        processed = processed[:, :input_samples]
-    elif processed.shape[1] < input_samples:
-        pad = np.zeros((audio.shape[0], input_samples - processed.shape[1]))
-        processed = np.concatenate([processed, pad], axis=1)
+    # Guard: match processed length to input (which includes pad_seconds)
+    # Pedalboard effects may produce slightly more or fewer samples than input
+    expected_samples = audio.shape[1]
+    if processed.shape[1] > expected_samples:
+        processed = processed[:, :expected_samples]
+    elif processed.shape[1] < expected_samples:
+        shortfall = np.zeros((audio.shape[0], expected_samples - processed.shape[1]))
+        processed = np.concatenate([processed, shortfall], axis=1)
 
     master = preset.get("master", {})
 

@@ -6,7 +6,7 @@
   "processing": { "mode": "reverse_process_reverse", "pad_seconds": 3.0 },
   "effects": [
     {
-      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaSupermassive.vst3",
+      "plugin": "ValhallaSupermassive",
       "params": {},
       "automation": {
         "mix": { "start": 100, "end": 0, "curve": "s_curve" },

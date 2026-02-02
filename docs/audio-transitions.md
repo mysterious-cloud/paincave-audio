@@ -967,7 +967,8 @@ Creates `presets/<name>.json` — edit the file to customize.
 ### 10.1 Basic Usage
 
 ```python
-from transitions import apply_transition, load_preset
+from core import apply_transition
+from presets import load_preset
 
 # Load and apply a preset
 preset = load_preset("reverb_wash")
@@ -980,7 +981,7 @@ apply_transition("song.wav", "song_out.wav", preset, duration=8.0)
 head_preset = load_preset("reverse_reverb_intro")
 tail_preset = load_preset("reverb_wash")
 apply_transition(
-    "song.wav", 
+    "song.wav",
     "song_out.wav",
     head=head_preset,
     tail=tail_preset
@@ -990,7 +991,7 @@ apply_transition(
 ### 10.2 From Dict/JSON
 
 ```python
-from transitions import apply_transition
+from core import apply_transition
 
 preset = {
     "name": "quick_fade",
@@ -1010,7 +1011,7 @@ apply_transition("song.wav", "out.wav", preset)
 ### 10.3 List Presets
 
 ```python
-from transitions import list_presets
+from presets import list_presets
 
 # All presets
 presets = list_presets()
@@ -1023,22 +1024,22 @@ tail_presets = list_presets(region="tail")
 ### 10.4 VST Registry
 
 ```python
-from transitions.vst import VSTRegistry
+from vst_registry import VSTRegistry
 
 # Load registry
 registry = VSTRegistry.load()
 
 # Scan for plugins
-registry.scan()
+registry.index()
 registry.save()
 
 # Query
-plugin = registry.get("ValhallaRoom")
-print(plugin.path)
-print(plugin.parameters)
+info = registry.get("ValhallaRoom")
+print(info["path"])
+print(info["parameters"])
 
 # Search
-reverbs = registry.search(category="reverb")
+reverbs = registry.search(query="reverb")
 decay_plugins = registry.search(has_parameter="decay")
 
 # Resolve name to path
@@ -1048,13 +1049,11 @@ path = registry.resolve("ValhallaRoom")
 ### 10.5 Inspect VST Parameters
 
 ```python
-from transitions import inspect_vst
+from vst_registry import VSTRegistry
 
-params = inspect_vst("/Library/Audio/Plug-Ins/VST3/ValhallaRoom.vst3")
-# Returns: {'mix': {'min': 0.0, 'max': 1.0, ...}, ...}
-
-# Or by short name (requires registry)
-params = inspect_vst("ValhallaRoom")
+registry = VSTRegistry.load()
+info = registry.inspect("ValhallaRoom")
+# Returns dict with 'parameters': {'mix': {'min': 0.0, 'max': 1.0, ...}, ...}
 ```
 
 ---

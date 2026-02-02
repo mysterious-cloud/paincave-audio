@@ -24,8 +24,9 @@ Audio processing toolkit for Pain Cave — applies transitions, effects, and aut
 ```
 src/           # Source modules (flat layout)
 presets/       # JSON transition presets + schema
+bin/           # CLI wrapper scripts
 docs/          # Specs and standards
-vst-registry.json  # Scanned plugin index (committed)
+tests/         # pytest tests
 ```
 
 ## How It Works
@@ -55,13 +56,28 @@ vst-registry.json  # Scanned plugin index (committed)
 - [docs/audio-transitions.md](docs/audio-transitions.md) — Full transitions spec, preset format, examples
 - [docs/audio-processing.md](docs/audio-processing.md) — Pedalboard recipes, built-in effects reference
 
+## Pipeline Context
+
+This project is one step in the Pain Cave track pipeline. See [../paincave/docs/track-pipeline.md](../paincave/docs/track-pipeline.md) for how all projects fit together.
+
+```
+suno-download.wav → paincave-audio → paincave-analysis → paincave-thumbnail → Studio UI
+```
+
+Sibling projects: `paincave`, `paincave-analysis`, `paincave-thumbnail`, `paincave-tracks` (shared filesystem).
+
 ## Running
 
 ```bash
-uv run src/cli.py apply input.wav --head reverse_reverb_intro --tail reverb_wash -o output.wav
-uv run src/cli.py list
-uv run src/cli.py vst scan
-uv run src/cli.py vst show ValhallaSupermassive
+bin/transition apply input.wav --head reverse_reverb_intro --tail reverb_wash -o output.wav
+bin/transition batch ./songs/ --tail reverb_wash -o ./processed/
+bin/transition list
+bin/transition new my_preset --template tail_fade
+bin/transition vst scan
+bin/transition vst list [--all]
+bin/transition vst show ValhallaSupermassive
+bin/transition vst search reverb
+bin/transition vst search --param decay
 ```
 
 ## AI Assistant Guidelines

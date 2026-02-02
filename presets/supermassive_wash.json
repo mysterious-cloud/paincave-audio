@@ -6,7 +6,7 @@
   "processing": { "pad_seconds": 6.0 },
   "effects": [
     {
-      "path": "/Library/Audio/Plug-Ins/VST3/ValhallaSupermassive.vst3",
+      "plugin": "ValhallaSupermassive",
       "params": {},
       "automation": {
         "mix": { "start": 0, "end": 100, "curve": "s_curve" },

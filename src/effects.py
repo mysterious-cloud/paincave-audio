@@ -1,5 +1,7 @@
 """Effect instantiation from preset config — built-in Pedalboard effects and VST3/AU plugins."""
 
+import sys
+
 from pedalboard import (
     Bitcrush, Chorus, Clipping, Compressor, Convolution, Delay,
     Distortion, GSMFullRateCompressor, Gain, HighShelfFilter,
@@ -46,12 +48,15 @@ def _apply_plugin_params(instance, registry: VSTRegistry | None, path: str, para
                     if "default" in pinfo:
                         try:
                             setattr(instance, pname, pinfo["default"])
-                        except Exception:
-                            pass
+                        except Exception as e:
+                            print(f"  Warning: could not set registry default {pname}: {e}", file=sys.stderr)
                 break
     # Preset params override registry defaults
     for k, v in params.items():
-        setattr(instance, k, v)
+        try:
+            setattr(instance, k, v)
+        except Exception as e:
+            print(f"  Warning: could not set param {k}={v}: {e}", file=sys.stderr)
 
 
 def instantiate_effect(config: dict, registry: VSTRegistry | None = None) -> dict:

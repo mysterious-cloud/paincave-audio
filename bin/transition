@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Pain Cave Audio — transition CLI wrapper
+exec uv run "$(dirname "$0")/../src/cli.py" "$@"
