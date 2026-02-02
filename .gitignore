@@ -1,3 +1,4 @@
 *.wav
 .venv/
 __pycache__/
+.claude/
