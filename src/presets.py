@@ -1,9 +1,36 @@
-"""Preset loading and listing."""
+"""Preset loading, validation, and listing."""
 
 import json
 from pathlib import Path
 
+from jsonschema import validate, ValidationError
+
 PRESETS_DIR = Path(__file__).parent.parent / "presets"
+SCHEMA_PATH = PRESETS_DIR / "schema.json"
+
+_schema_cache = None
+
+
+def _load_schema() -> dict:
+    global _schema_cache
+    if _schema_cache is None:
+        with open(SCHEMA_PATH) as f:
+            _schema_cache = json.load(f)
+    return _schema_cache
+
+
+def validate_preset(preset: dict) -> None:
+    """
+    Validate a preset dict against the JSON schema.
+
+    Raises ValueError with field path and reason on failure.
+    """
+    schema = _load_schema()
+    try:
+        validate(instance=preset, schema=schema)
+    except ValidationError as e:
+        path = " → ".join(str(p) for p in e.absolute_path) or "(root)"
+        raise ValueError(f"Invalid preset at {path}: {e.message}") from e
 
 
 def load_preset(name_or_path: str | Path) -> dict:
@@ -12,11 +39,14 @@ def load_preset(name_or_path: str | Path) -> dict:
 
     - If path exists as a file, load it directly
     - Otherwise search presets/ directory by name
+    - Validates against schema before returning
     """
     path = Path(name_or_path)
     if path.exists() and path.is_file():
         with open(path) as f:
-            return json.load(f)
+            preset = json.load(f)
+        validate_preset(preset)
+        return preset
 
     # Search by name
     name = str(name_or_path)
@@ -26,7 +56,9 @@ def load_preset(name_or_path: str | Path) -> dict:
     preset_path = PRESETS_DIR / name
     if preset_path.exists():
         with open(preset_path) as f:
-            return json.load(f)
+            preset = json.load(f)
+        validate_preset(preset)
+        return preset
 
     raise FileNotFoundError(
         f"Preset '{name_or_path}' not found. Searched: {PRESETS_DIR}"
