@@ -3,7 +3,7 @@
   "description": "Classic reverb fade-in with gentle volume fadeout",
   "region": "tail",
   "duration": { "default_seconds": 5, "min_seconds": 2, "max_seconds": 15 },
-  "processing": { "pad_seconds": 5.0 },
+  "processing": { "pad_seconds": 8.0 },
   "effects": [
     {
       "type": "Reverb",
