@@ -2,11 +2,6 @@
 
 import json
 import pytest
-from pathlib import Path
-
-# Add src to path so imports work
-import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from presets import load_preset, validate_preset, PRESETS_DIR
 

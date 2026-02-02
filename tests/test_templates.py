@@ -1,11 +1,6 @@
 """Tests for preset templates and scaffolding."""
 
-import json
 import pytest
-from pathlib import Path
-
-import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from templates import TEMPLATES, scaffold_preset
 from presets import validate_preset
