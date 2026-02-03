@@ -1,27 +1,14 @@
 {
   "name": "shimmer_wash",
-  "description": "Shimmer reverb trail fades out after track ends",
+  "description": "Shimmer reverb tail after track ends",
   "regions": [
     {
-      "id": "capture",
+      "id": "wash",
       "input_range": { "start_seconds": -3.0, "end_seconds": 0 },
       "capture_seconds": 8.0,
+      "placement": "replace",
       "effects": [
-        { "plugin": "ValhallaShimmer", "params": { "wetdry": 1.0, "size": 0.8 } }
-      ]
-    },
-    {
-      "id": "trail",
-      "input": "capture",
-      "trim_start_seconds": 3.0,
-      "placement": "end",
-      "effects": [
-        {
-          "type": "Gain",
-          "automation": {
-            "gain_db": { "from": 0, "to": -60, "curve": "exponential" }
-          }
-        }
+        { "plugin": "ValhallaShimmer", "params": { "wetdry": 0.5, "size": 0.8 } }
       ]
     }
   ]
