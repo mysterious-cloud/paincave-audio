@@ -17,18 +17,30 @@ def resolve_input_range(
     """Convert input_range to sample indices.
 
     Handles negative seconds (from end of file).
+    Accepts any two of: start_seconds, end_seconds, duration.
 
     Args:
-        input_range: { start_seconds, end_seconds }
+        input_range: { start_seconds, end_seconds } or { start_seconds, duration } or { end_seconds, duration }
         total_samples: Total samples in source audio
         sample_rate: Hz
 
     Returns:
         (start_sample, end_sample) tuple
     """
-    start_sec = input_range["start_seconds"]
-    end_sec = input_range["end_seconds"]
     duration_sec = total_samples / sample_rate
+
+    # Resolve the three possible formats
+    if "start_seconds" in input_range and "end_seconds" in input_range:
+        start_sec = input_range["start_seconds"]
+        end_sec = input_range["end_seconds"]
+    elif "start_seconds" in input_range and "duration" in input_range:
+        start_sec = input_range["start_seconds"]
+        end_sec = start_sec + input_range["duration"]
+    elif "end_seconds" in input_range and "duration" in input_range:
+        end_sec = input_range["end_seconds"]
+        start_sec = end_sec - input_range["duration"]
+    else:
+        raise ValueError("input_range must have two of: start_seconds, end_seconds, duration")
 
     # Convert negative to positive (negative = from end)
     if start_sec < 0:

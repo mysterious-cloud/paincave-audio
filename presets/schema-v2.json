@@ -60,7 +60,6 @@
     },
     "input_range": {
       "type": "object",
-      "required": ["start_seconds", "end_seconds"],
       "properties": {
         "start_seconds": {
           "type": "number",
@@ -69,8 +68,19 @@
         "end_seconds": {
           "type": "number",
           "description": "End time in seconds (negative = from end, 0 = end of file)"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Duration in seconds (alternative to specifying both start and end)"
         }
-      }
+      },
+      "oneOf": [
+        { "required": ["start_seconds", "end_seconds"] },
+        { "required": ["start_seconds", "duration"] },
+        { "required": ["end_seconds", "duration"] }
+      ],
+      "description": "Specify any two of: start_seconds, end_seconds, duration. The third is computed."
     },
     "placement": {
       "oneOf": [
