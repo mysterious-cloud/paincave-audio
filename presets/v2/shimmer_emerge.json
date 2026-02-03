@@ -1,9 +1,9 @@
 {
   "name": "shimmer_emerge",
-  "description": "Ethereal shimmer swell fades in before track starts",
+  "description": "Ethereal shimmer swell builds up to track start",
   "regions": [
     {
-      "id": "capture",
+      "id": "reverbed",
       "input_range": { "start_seconds": 0, "end_seconds": 2.0 },
       "capture_seconds": 10.0,
       "effects": [
@@ -12,14 +12,15 @@
     },
     {
       "id": "swell",
-      "input": "capture",
+      "input": "reverbed",
       "reverse": true,
+      "trim_end_seconds": 2.0,
       "placement": "start",
       "effects": [
         {
           "type": "Gain",
           "automation": {
-            "gain_db": { "from": -60, "to": 0, "curve": "ease_out" }
+            "gain_db": { "from": -40, "to": 0, "curve": "ease_out" }
           }
         }
       ]
