@@ -19,7 +19,7 @@
         {
           "type": "Gain",
           "automation": {
-            "gain_db": { "from": -60, "to": 0, "curve": "ease_out", "end_percent": 0.2 }
+            "gain_db": { "from": -60, "to": 0, "curve": "ease_out" }
           }
         }
       ]
