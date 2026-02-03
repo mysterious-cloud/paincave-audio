@@ -1,0 +1,4 @@
+# Keep structure, ignore audio files
+source/*.wav
+output/*.wav
+!.gitkeep

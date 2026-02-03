@@ -1,0 +1,355 @@
+{
+  "version": "1.0",
+  "description": "Unified effects registry — built-in effects and VST plugins",
+  "effects": {
+    "Gain": {
+      "type": "builtin",
+      "description": "Volume control",
+      "params": {
+        "gain_db": {
+          "type": "float",
+          "range": [-60, 24],
+          "default": 0,
+          "automatable": true,
+          "description": "Gain in decibels"
+        }
+      }
+    },
+    "LowpassFilter": {
+      "type": "builtin",
+      "description": "Removes frequencies above cutoff",
+      "params": {
+        "cutoff_frequency_hz": {
+          "type": "float",
+          "range": [20, 20000],
+          "default": 20000,
+          "automatable": true,
+          "description": "Cutoff frequency in Hz"
+        }
+      }
+    },
+    "HighpassFilter": {
+      "type": "builtin",
+      "description": "Removes frequencies below cutoff",
+      "params": {
+        "cutoff_frequency_hz": {
+          "type": "float",
+          "range": [20, 20000],
+          "default": 20,
+          "automatable": true,
+          "description": "Cutoff frequency in Hz"
+        }
+      }
+    },
+    "Reverb": {
+      "type": "builtin",
+      "description": "Algorithmic reverb",
+      "params": {
+        "room_size": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.5,
+          "automatable": false,
+          "description": "Size of virtual room"
+        },
+        "damping": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.5,
+          "automatable": false,
+          "description": "High frequency damping"
+        },
+        "wet_level": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.33,
+          "automatable": true,
+          "description": "Wet signal level"
+        },
+        "dry_level": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.4,
+          "automatable": true,
+          "description": "Dry signal level"
+        },
+        "width": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 1.0,
+          "automatable": false,
+          "description": "Stereo width"
+        }
+      }
+    },
+    "Delay": {
+      "type": "builtin",
+      "description": "Simple delay effect",
+      "params": {
+        "delay_seconds": {
+          "type": "float",
+          "range": [0, 5],
+          "default": 0.5,
+          "automatable": true,
+          "description": "Delay time in seconds"
+        },
+        "feedback": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0,
+          "automatable": true,
+          "description": "Feedback amount"
+        },
+        "mix": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.5,
+          "automatable": true,
+          "description": "Dry/wet mix"
+        }
+      }
+    },
+    "Phaser": {
+      "type": "builtin",
+      "description": "Phase shifting effect",
+      "params": {
+        "rate_hz": {
+          "type": "float",
+          "range": [0.01, 10],
+          "default": 1,
+          "automatable": true,
+          "description": "LFO rate in Hz"
+        },
+        "depth": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.5,
+          "automatable": true,
+          "description": "Effect depth"
+        },
+        "feedback": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0,
+          "automatable": true,
+          "description": "Feedback amount"
+        },
+        "mix": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.5,
+          "automatable": true,
+          "description": "Dry/wet mix"
+        }
+      }
+    },
+    "Chorus": {
+      "type": "builtin",
+      "description": "Chorus modulation effect",
+      "params": {
+        "rate_hz": {
+          "type": "float",
+          "range": [0.01, 10],
+          "default": 1,
+          "automatable": true,
+          "description": "LFO rate in Hz"
+        },
+        "depth": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.25,
+          "automatable": true,
+          "description": "Effect depth"
+        },
+        "centre_delay_ms": {
+          "type": "float",
+          "range": [1, 30],
+          "default": 7,
+          "automatable": false,
+          "description": "Center delay in milliseconds"
+        },
+        "feedback": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0,
+          "automatable": true,
+          "description": "Feedback amount"
+        },
+        "mix": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.5,
+          "automatable": true,
+          "description": "Dry/wet mix"
+        }
+      }
+    },
+    "PitchShift": {
+      "type": "builtin",
+      "description": "Pitch shifting",
+      "params": {
+        "semitones": {
+          "type": "float",
+          "range": [-24, 24],
+          "default": 0,
+          "automatable": true,
+          "description": "Pitch shift in semitones"
+        }
+      }
+    },
+    "Distortion": {
+      "type": "builtin",
+      "description": "Distortion effect",
+      "params": {
+        "drive_db": {
+          "type": "float",
+          "range": [0, 60],
+          "default": 25,
+          "automatable": true,
+          "description": "Drive amount in dB"
+        }
+      }
+    },
+    "Bitcrush": {
+      "type": "builtin",
+      "description": "Bit depth reduction",
+      "params": {
+        "bit_depth": {
+          "type": "float",
+          "range": [1, 32],
+          "default": 8,
+          "automatable": true,
+          "description": "Output bit depth"
+        }
+      }
+    },
+    "Compressor": {
+      "type": "builtin",
+      "description": "Dynamic range compression",
+      "params": {
+        "threshold_db": {
+          "type": "float",
+          "range": [-60, 0],
+          "default": -20,
+          "automatable": false,
+          "description": "Threshold in dB"
+        },
+        "ratio": {
+          "type": "float",
+          "range": [1, 20],
+          "default": 4,
+          "automatable": false,
+          "description": "Compression ratio"
+        },
+        "attack_ms": {
+          "type": "float",
+          "range": [0.1, 100],
+          "default": 10,
+          "automatable": false,
+          "description": "Attack time in ms"
+        },
+        "release_ms": {
+          "type": "float",
+          "range": [10, 1000],
+          "default": 100,
+          "automatable": false,
+          "description": "Release time in ms"
+        }
+      }
+    },
+    "Limiter": {
+      "type": "builtin",
+      "description": "Brickwall limiter",
+      "params": {
+        "threshold_db": {
+          "type": "float",
+          "range": [-60, 0],
+          "default": -1,
+          "automatable": false,
+          "description": "Threshold in dB"
+        },
+        "release_ms": {
+          "type": "float",
+          "range": [10, 1000],
+          "default": 100,
+          "automatable": false,
+          "description": "Release time in ms"
+        }
+      }
+    },
+    "NoiseGate": {
+      "type": "builtin",
+      "description": "Noise gate",
+      "params": {
+        "threshold_db": {
+          "type": "float",
+          "range": [-100, 0],
+          "default": -40,
+          "automatable": false,
+          "description": "Threshold in dB"
+        },
+        "ratio": {
+          "type": "float",
+          "range": [1, 100],
+          "default": 10,
+          "automatable": false,
+          "description": "Expansion ratio"
+        },
+        "attack_ms": {
+          "type": "float",
+          "range": [0.1, 100],
+          "default": 1,
+          "automatable": false,
+          "description": "Attack time in ms"
+        },
+        "release_ms": {
+          "type": "float",
+          "range": [10, 1000],
+          "default": 100,
+          "automatable": false,
+          "description": "Release time in ms"
+        }
+      }
+    },
+    "Clipping": {
+      "type": "builtin",
+      "description": "Hard clipping distortion",
+      "params": {
+        "threshold_db": {
+          "type": "float",
+          "range": [-60, 0],
+          "default": -6,
+          "automatable": true,
+          "description": "Clipping threshold in dB"
+        }
+      }
+    },
+    "LadderFilter": {
+      "type": "builtin",
+      "description": "Moog-style ladder filter",
+      "params": {
+        "cutoff_hz": {
+          "type": "float",
+          "range": [20, 20000],
+          "default": 1000,
+          "automatable": true,
+          "description": "Cutoff frequency in Hz"
+        },
+        "resonance": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0,
+          "automatable": true,
+          "description": "Resonance amount"
+        },
+        "drive": {
+          "type": "float",
+          "range": [1, 10],
+          "default": 1,
+          "automatable": true,
+          "description": "Input drive"
+        }
+      }
+    }
+  }
+}

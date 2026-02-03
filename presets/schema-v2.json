@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Preset V2",
+  "description": "Audio transition preset with region-based processing and chaining",
+  "type": "object",
+  "required": ["name", "regions"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Unique preset identifier"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/region" },
+      "description": "Processing regions (executed in order, can chain via input)"
+    }
+  },
+  "$defs": {
+    "region": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique region identifier for chaining"
+        },
+        "input_range": {
+          "$ref": "#/$defs/input_range",
+          "description": "Source audio range (mutually exclusive with input)"
+        },
+        "input": {
+          "type": "string",
+          "description": "Reference another region's output by id (mutually exclusive with input_range)"
+        },
+        "capture_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Record effect tail for this duration (for reverbs/delays)"
+        },
+        "reverse": {
+          "type": "boolean",
+          "default": false,
+          "description": "Reverse the audio after processing"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement",
+          "description": "Where to insert output: 'start', 'end', or time in seconds"
+        },
+        "effects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/effect" },
+          "description": "Effects chain (applied serially)"
+        }
+      }
+    },
+    "input_range": {
+      "type": "object",
+      "required": ["start_seconds", "end_seconds"],
+      "properties": {
+        "start_seconds": {
+          "type": "number",
+          "description": "Start time in seconds (negative = from end)"
+        },
+        "end_seconds": {
+          "type": "number",
+          "description": "End time in seconds (negative = from end, 0 = end of file)"
+        }
+      }
+    },
+    "placement": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": ["start", "end", "replace"],
+          "description": "'start' = prepend, 'end' = append, 'replace' = replace input_range section"
+        },
+        {
+          "type": "number",
+          "description": "Insert at this time in seconds"
+        }
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Built-in effect type (e.g., 'Gain', 'Reverb', 'Phaser')"
+        },
+        "plugin": {
+          "type": "string",
+          "description": "VST plugin short name from effects registry"
+        },
+        "path": {
+          "type": "string",
+          "description": "Direct path to VST3/AU plugin"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              { "type": "string" },
+              { "type": "boolean" }
+            ]
+          },
+          "description": "Static effect parameters"
+        },
+        "automation": {
+          "$ref": "#/$defs/automation",
+          "description": "Animated parameters"
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/envelope" },
+      "description": "Map of parameter name to envelope"
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": {
+          "type": "number",
+          "description": "Value at start of automation"
+        },
+        "to": {
+          "type": "number",
+          "description": "Value at end of automation"
+        },
+        "curve": {
+          "type": "string",
+          "enum": ["linear", "exponential", "logarithmic", "s_curve", "ease_in", "ease_out", "ease_in_out", "step"],
+          "default": "linear",
+          "description": "Interpolation curve type"
+        },
+        "start_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0,
+          "description": "When automation begins (0-1 fraction of region duration)"
+        },
+        "end_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1,
+          "description": "When automation ends (0-1 fraction of region duration)"
+        }
+      }
+    }
+  }
+}

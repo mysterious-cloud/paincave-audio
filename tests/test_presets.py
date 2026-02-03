@@ -74,7 +74,7 @@ class TestLoadPreset:
     def test_all_shipped_presets_validate(self):
         """Every .json file in presets/ (except schema) must pass validation."""
         for path in sorted(PRESETS_DIR.glob("*.json")):
-            if path.name == "schema.json":
+            if path.name in ("schema.json", "schema-v2.json"):
                 continue
             preset = load_preset(str(path))
             assert "name" in preset, f"{path.name} missing 'name'"

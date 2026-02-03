@@ -7,9 +7,38 @@ from pathlib import Path
 
 
 def cmd_apply(args):
-    from core import apply_transition
+    from presets import load_preset, is_v2_preset
 
     input_path = Path(args.input)
+
+    # Handle --presets for v2 preset chaining
+    if args.presets:
+        from core_v2 import apply_transition_v2
+
+        preset_names = [p.strip() for p in args.presets.split(",")]
+
+        if args.output:
+            output_path = Path(args.output)
+        else:
+            suffix = preset_names[0].replace("/", "_")
+            output_path = input_path.parent / f"{input_path.stem}_{suffix}{input_path.suffix}"
+
+        # Load and check all presets are v2
+        presets = [load_preset(name) for name in preset_names]
+        if not all(is_v2_preset(p) for p in presets):
+            print("Error: --presets only works with v2 format presets (with 'regions' array)")
+            sys.exit(1)
+
+        apply_transition_v2(
+            input_path=input_path,
+            output_path=output_path,
+            presets=presets,
+        )
+        return
+
+    # Standard v1 apply
+    from core import apply_transition
+
     if args.output:
         output_path = Path(args.output)
     else:
@@ -34,8 +63,10 @@ def cmd_apply(args):
 def cmd_list(args):
     from presets import list_presets
 
-    head = list_presets(region="head")
-    tail = list_presets(region="tail")
+    all_presets = list_presets()
+    head = [p for p in all_presets if p["region"] == "head"]
+    tail = [p for p in all_presets if p["region"] == "tail"]
+    v2 = [p for p in all_presets if p["version"] == 2]
 
     if head:
         print("\nHEAD TRANSITIONS (intros):")
@@ -47,7 +78,12 @@ def cmd_list(args):
         for p in tail:
             print(f"  {p['name']:28} {p['description']} ({p['default_duration']}s)")
 
-    if not head and not tail:
+    if v2:
+        print("\nV2 PRESETS (use --presets flag):")
+        for p in v2:
+            print(f"  {p['name']:28} {p['description']}")
+
+    if not head and not tail and not v2:
         print("No presets found.")
 
 
@@ -221,9 +257,10 @@ def main():
     # apply
     p_apply = sub.add_parser("apply", help="Apply transition(s) to an audio file")
     p_apply.add_argument("input", help="Input WAV file")
-    p_apply.add_argument("preset", nargs="?", help="Preset name or path")
-    p_apply.add_argument("--head", help="Head transition preset")
-    p_apply.add_argument("--tail", help="Tail transition preset")
+    p_apply.add_argument("preset", nargs="?", help="Preset name or path (v1)")
+    p_apply.add_argument("--presets", help="Comma-separated v2 preset names to chain (e.g., 'v2/shimmer_emerge,v2/phaser_tail')")
+    p_apply.add_argument("--head", help="Head transition preset (v1)")
+    p_apply.add_argument("--tail", help="Tail transition preset (v1)")
     p_apply.add_argument("-o", "--output", help="Output WAV file")
     p_apply.add_argument("--duration", type=float, help="Override duration (seconds)")
     p_apply.add_argument("--head-duration", type=float, help="Head transition duration")

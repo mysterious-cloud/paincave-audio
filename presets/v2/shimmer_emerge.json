@@ -1,0 +1,28 @@
+{
+  "name": "shimmer_emerge",
+  "description": "Ethereal shimmer swell fades in before track starts",
+  "regions": [
+    {
+      "id": "capture",
+      "input_range": { "start_seconds": 0, "end_seconds": 2.0 },
+      "capture_seconds": 10.0,
+      "effects": [
+        { "plugin": "ValhallaShimmer", "params": { "wetdry": 1.0, "size": 0.8 } }
+      ]
+    },
+    {
+      "id": "swell",
+      "input": "capture",
+      "reverse": true,
+      "placement": "start",
+      "effects": [
+        {
+          "type": "Gain",
+          "automation": {
+            "gain_db": { "from": -60, "to": 0, "curve": "ease_out", "end_percent": 0.2 }
+          }
+        }
+      ]
+    }
+  ]
+}

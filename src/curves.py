@@ -3,6 +3,29 @@
 import numpy as np
 
 
+def is_v2_envelope(envelope: dict) -> bool:
+    """Check if envelope uses v2 format (from/to) vs v1 (start/end)."""
+    return "from" in envelope and "to" in envelope
+
+
+def envelope_v2_to_v1(envelope: dict) -> dict:
+    """Convert v2 envelope format to v1 for processing.
+
+    V2: { from, to, curve, start_percent, end_percent }
+    V1: { start, end, curve, delay, duration }
+    """
+    start_percent = envelope.get("start_percent", 0)
+    end_percent = envelope.get("end_percent", 1.0)
+
+    return {
+        "start": envelope["from"],
+        "end": envelope["to"],
+        "curve": envelope.get("curve", "linear"),
+        "delay": start_percent,
+        "duration": end_percent - start_percent,
+    }
+
+
 def interpolate(start: float, end: float, t: np.ndarray, curve: str = "linear") -> np.ndarray:
     """
     Interpolate between start and end values over normalized time array.
@@ -46,15 +69,17 @@ def generate_envelope(envelope: dict, num_samples: int) -> np.ndarray:
     """
     Generate an envelope as a 1D array of values over num_samples.
 
-    Envelope dict:
-        start: float — value at region start
-        end: float — value at region end
-        curve: str — interpolation type (default "linear")
-        delay: float — delay start as fraction 0–1 (default 0.0)
-        duration: float — active duration as fraction 0–1 (default 1.0)
+    Supports both V1 and V2 envelope formats:
+
+    V1: { start, end, curve, delay, duration }
+    V2: { from, to, curve, start_percent, end_percent }
 
     Returns shape (num_samples,) array.
     """
+    # Convert v2 to v1 format if needed
+    if is_v2_envelope(envelope):
+        envelope = envelope_v2_to_v1(envelope)
+
     start = envelope["start"]
     end = envelope["end"]
     curve = envelope.get("curve", "linear")
@@ -81,7 +106,14 @@ def generate_envelope(envelope: dict, num_samples: int) -> np.ndarray:
 
 
 def interpolate_single(envelope: dict, t: float) -> float:
-    """Interpolate a single value from an envelope at normalized time t."""
+    """Interpolate a single value from an envelope at normalized time t.
+
+    Supports both V1 and V2 envelope formats.
+    """
+    # Convert v2 to v1 format if needed
+    if is_v2_envelope(envelope):
+        envelope = envelope_v2_to_v1(envelope)
+
     start = envelope["start"]
     end = envelope["end"]
     curve = envelope.get("curve", "linear")
