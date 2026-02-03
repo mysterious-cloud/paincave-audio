@@ -153,7 +153,13 @@ def process_region(
     if effects:
         audio = process_effects_with_automation(audio, sample_rate, effects, registry)
 
-    # Trim end if specified (useful for cutting off reverb attack that becomes fade-out when reversed)
+    # Trim start/end if specified (useful for cutting off reverb attack phases)
+    trim_start = region.get("trim_start_seconds", 0)
+    if trim_start > 0:
+        trim_samples = int(trim_start * sample_rate)
+        if trim_samples < audio.shape[1]:
+            audio = audio[:, trim_samples:]
+
     trim_end = region.get("trim_end_seconds", 0)
     if trim_end > 0:
         trim_samples = int(trim_end * sample_rate)

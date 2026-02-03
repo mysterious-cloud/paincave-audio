@@ -13,6 +13,7 @@
     {
       "id": "trail",
       "input": "capture",
+      "trim_start_seconds": 3.0,
       "placement": "end",
       "effects": [
         {

@@ -36,7 +36,17 @@ def process_with_automation(
         return audio.copy()
 
     chunk_samples = max(64, min(4096, chunk_samples))
-    board = Pedalboard([e["instance"] for e in effects])
+    instances = [e["instance"] for e in effects]
+
+    # Try Pedalboard first, fall back to direct processing if it fails
+    try:
+        board = Pedalboard(instances)
+        use_board = True
+    except ValueError:
+        # Some VST plugins fail Pedalboard's instrument check incorrectly
+        board = None
+        use_board = False
+
     num_chunks = (num_samples + chunk_samples - 1) // chunk_samples
     output_chunks = []
 
@@ -52,7 +62,14 @@ def process_with_automation(
         start = i * chunk_samples
         end = min(start + chunk_samples, num_samples)
         chunk = audio[:, start:end]
-        processed = board(chunk, sample_rate, reset=False)
+
+        if use_board:
+            processed = board(chunk, sample_rate, reset=False)
+        else:
+            # Process through each effect directly
+            processed = chunk
+            for inst in instances:
+                processed = inst(processed, sample_rate, reset=False)
         output_chunks.append(processed)
 
     return np.concatenate(output_chunks, axis=1)
