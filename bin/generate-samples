@@ -21,23 +21,23 @@ echo ""
 
 # Individual presets
 echo "1/5: shimmer_emerge (head swell)"
-uv run src/cli.py apply "$SOURCE" --presets v2/shimmer_emerge -o "$OUTDIR/shimmer_emerge.wav"
+uv run src/cli.py apply "$SOURCE" --presets shimmer_emerge -o "$OUTDIR/shimmer_emerge.wav"
 
 echo ""
 echo "2/5: shimmer_wash (tail trail)"
-uv run src/cli.py apply "$SOURCE" --presets v2/shimmer_wash -o "$OUTDIR/shimmer_wash.wav"
+uv run src/cli.py apply "$SOURCE" --presets shimmer_wash -o "$OUTDIR/shimmer_wash.wav"
 
 echo ""
 echo "3/5: phaser_head"
-uv run src/cli.py apply "$SOURCE" --presets v2/phaser_head -o "$OUTDIR/phaser_head.wav"
+uv run src/cli.py apply "$SOURCE" --presets phaser_head -o "$OUTDIR/phaser_head.wav"
 
 echo ""
 echo "4/5: phaser_tail"
-uv run src/cli.py apply "$SOURCE" --presets v2/phaser_tail -o "$OUTDIR/phaser_tail.wav"
+uv run src/cli.py apply "$SOURCE" --presets phaser_tail -o "$OUTDIR/phaser_tail.wav"
 
 echo ""
 echo "5/5: chain (shimmer_emerge + phaser_tail)"
-uv run src/cli.py apply "$SOURCE" --presets v2/shimmer_emerge,v2/phaser_tail -o "$OUTDIR/chain_shimmer_phaser.wav"
+uv run src/cli.py apply "$SOURCE" --presets shimmer_emerge,phaser_tail -o "$OUTDIR/chain_shimmer_phaser.wav"
 
 echo ""
 echo "Done! Samples in $OUTDIR:"
