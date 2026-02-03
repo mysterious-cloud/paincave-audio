@@ -125,28 +125,21 @@ def process_region(
     else:
         raise ValueError(f"Region '{region_id}' has neither input_range nor input")
 
-    # Handle capture_seconds: we need to process with extra silence to capture tail
+    # Handle capture_seconds: add silence to capture reverb/delay tails
     capture_seconds = region.get("capture_seconds", 0)
     if capture_seconds > 0:
         capture_samples = int(capture_seconds * sample_rate)
         silence = np.zeros((audio.shape[0], capture_samples))
-        audio_with_pad = np.concatenate([audio, silence], axis=1)
+        audio = np.concatenate([audio, silence], axis=1)
 
-        # Process the padded audio
-        effects = region.get("effects", [])
-        if effects:
-            audio = process_effects_with_automation(audio_with_pad, sample_rate, effects, registry)
-        else:
-            audio = audio_with_pad
-    else:
-        # No capture - just process normally
-        effects = region.get("effects", [])
-        if effects:
-            audio = process_effects_with_automation(audio, sample_rate, effects, registry)
-
-    # Reverse if specified
+    # Reverse BEFORE effects so author's fade-in/out intent is preserved
     if region.get("reverse", False):
         audio = np.ascontiguousarray(np.flip(audio, axis=1))
+
+    # Process effects (after reverse, so automation works on final orientation)
+    effects = region.get("effects", [])
+    if effects:
+        audio = process_effects_with_automation(audio, sample_rate, effects, registry)
 
     return audio
 
