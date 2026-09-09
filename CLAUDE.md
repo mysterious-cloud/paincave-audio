@@ -31,12 +31,12 @@ tests/         # pytest tests
 
 ## How It Works
 
-1. Presets define an effects chain with parameter automation envelopes
+1. Presets define a target (head/tail), duration, mode, and effects chain
 2. Audio is processed in chunks (default 512 samples) with per-chunk parameter updates
-3. Head transitions apply to the intro, tail transitions to the outro
-4. Processing modes: forward, reverse_process_reverse, parallel_blend
-5. Master volume and dry/wet envelopes shape the final output
-6. pad_seconds adds silence for reverb swell (head) or decay (tail)
+3. Three modes: `effect` (in-place), `swell` (reverse reverb build), `decay` (reverb tail)
+4. `fade` envelope shapes output volume (dB values compiled to gain)
+5. `capture_seconds` adds silence for reverb swell (head) or decay (tail)
+6. Preset chaining tracks `head_offset` so each preset references original positions
 
 ## Environment Variables
 
@@ -53,7 +53,7 @@ tests/         # pytest tests
 
 ## Standards Documents
 
-- [docs/audio-transitions.md](docs/audio-transitions.md) — Full transitions spec, preset format, examples
+- [docs/preset-format.md](docs/preset-format.md) — Preset format v3 spec (modes, fields, processing pipelines)
 - [docs/audio-processing.md](docs/audio-processing.md) — Pedalboard recipes, built-in effects reference
 
 ## Pipeline Context
@@ -69,10 +69,11 @@ Sibling projects: `paincave`, `paincave-analysis`, `paincave-thumbnail`, `painca
 ## Running
 
 ```bash
-bin/transition apply input.wav --head reverse_reverb_intro --tail reverb_wash -o output.wav
-bin/transition batch ./songs/ --tail reverb_wash -o ./processed/
+bin/transition apply input.wav --preset phaser_head -o output.wav
+bin/transition apply input.wav --preset phaser_head,shimmer_emerge -o output.wav
+bin/transition batch ./songs/ --preset phaser_tail -o ./processed/
 bin/transition list
-bin/transition new my_preset --template tail_fade
+bin/transition new my_preset --template head_swell
 bin/transition vst scan
 bin/transition vst list [--all]
 bin/transition vst show ValhallaSupermassive

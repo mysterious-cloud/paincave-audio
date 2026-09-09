@@ -12,10 +12,8 @@ class TestCmdNew:
 
     def test_creates_preset_file(self, tmp_path, monkeypatch):
         """Running 'new test_preset' should create presets/test_preset.json."""
-        from templates import scaffold_preset
         from cli import cmd_new
 
-        # Monkeypatch PRESETS_DIR to use tmp_path
         import presets
         monkeypatch.setattr(presets, "PRESETS_DIR", tmp_path)
 
@@ -38,7 +36,6 @@ class TestCmdNew:
         import presets
         monkeypatch.setattr(presets, "PRESETS_DIR", tmp_path)
 
-        # Create existing file
         (tmp_path / "existing.json").write_text("{}")
 
         class Args:

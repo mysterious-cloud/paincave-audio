@@ -1,17 +1,16 @@
 {
   "name": "phaser_head",
   "description": "Swirling phaser settles into clarity",
-  "regions": [
+  "target": "head",
+  "duration": 4.0,
+  "effects": [
     {
-      "id": "phaser",
-      "input_range": { "start_seconds": 5, "end_seconds": 4.0 },
-      "placement": "replace",
-      "effects": [
-        {
-          "type": "Phaser",
-          "params": { "depth": 1.0, "feedback": 0.5 }
-        }
-      ]
+      "type": "Phaser",
+      "params": { "depth": 1.0, "feedback": 0.5 },
+      "automation": {
+        "rate_hz": { "from": 4.0, "to": 0.5, "curve": "exponential" },
+        "mix": { "from": 1.0, "to": 0 }
+      }
     }
   ]
 }

@@ -7,92 +7,61 @@ from pathlib import Path
 
 
 def cmd_apply(args):
-    from presets import load_preset, is_v2_preset
+    from core import apply_transition
+    from presets import load_preset
 
     input_path = Path(args.input)
 
-    # Handle --presets for v2 preset chaining
-    if args.presets:
-        from core_v2 import apply_transition_v2
+    # Collect preset names: --preset flag or positional
+    preset_names = []
+    if args.preset:
+        preset_names = [p.strip() for p in args.preset.split(",")]
+    elif args.preset_positional:
+        preset_names = [args.preset_positional]
 
-        preset_names = [p.strip() for p in args.presets.split(",")]
-
-        if args.output:
-            output_path = Path(args.output)
-        else:
-            suffix = preset_names[0].replace("/", "_")
-            output_path = input_path.parent / f"{input_path.stem}_{suffix}{input_path.suffix}"
-
-        # Load and check all presets are v2
-        presets = [load_preset(name) for name in preset_names]
-        if not all(is_v2_preset(p) for p in presets):
-            print("Error: --presets only works with v2 format presets (with 'regions' array)")
-            sys.exit(1)
-
-        apply_transition_v2(
-            input_path=input_path,
-            output_path=output_path,
-            presets=presets,
-        )
-        return
-
-    # Standard v1 apply
-    from core import apply_transition
+    if not preset_names:
+        print("Error: specify a preset with --preset <name> or as positional argument")
+        sys.exit(1)
 
     if args.output:
         output_path = Path(args.output)
     else:
-        suffix = args.preset or args.head or args.tail or "processed"
-        # Strip path separators from preset name for safe filenames
-        suffix = Path(suffix).stem if "/" in suffix or "\\" in suffix else suffix
+        suffix = preset_names[0].replace("/", "_")
         output_path = input_path.parent / f"{input_path.stem}_{suffix}{input_path.suffix}"
+
+    presets = [load_preset(name) for name in preset_names]
 
     apply_transition(
         input_path=input_path,
         output_path=output_path,
-        preset=args.preset,
-        head=args.head,
-        tail=args.tail,
-        duration=args.duration,
-        head_duration=args.head_duration,
-        tail_duration=args.tail_duration,
-        chunk_override=args.chunk_size,
+        presets=presets,
     )
 
 
 def cmd_list(args):
     from presets import list_presets
 
-    all_presets = list_presets()
-    head = [p for p in all_presets if p["region"] == "head"]
-    tail = [p for p in all_presets if p["region"] == "tail"]
-    v2 = [p for p in all_presets if p["version"] == 2]
+    presets = list_presets()
 
-    if head:
-        print("\nHEAD TRANSITIONS (intros):")
-        for p in head:
-            print(f"  {p['name']:28} {p['description']} ({p['default_duration']}s)")
-
-    if tail:
-        print("\nTAIL TRANSITIONS (outros):")
-        for p in tail:
-            print(f"  {p['name']:28} {p['description']} ({p['default_duration']}s)")
-
-    if v2:
-        print("\nV2 PRESETS (use --presets flag):")
-        for p in v2:
-            print(f"  {p['name']:28} {p['description']}")
-
-    if not head and not tail and not v2:
+    if not presets:
         print("No presets found.")
+        return
+
+    print("\nPRESETS:")
+    for p in presets:
+        print(f"  {p['name']:28} {p['description']}")
 
 
 def cmd_batch(args):
     from core import apply_transition
+    from presets import load_preset
 
     input_dir = Path(args.input_dir)
     output_dir = Path(args.output) if args.output else input_dir / "processed"
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    preset_names = [p.strip() for p in args.preset.split(",")]
+    presets = [load_preset(name) for name in preset_names]
 
     wav_files = sorted(input_dir.glob("*.wav"))
     if not wav_files:
@@ -106,11 +75,7 @@ def cmd_batch(args):
             apply_transition(
                 input_path=wav,
                 output_path=out_path,
-                preset=args.preset,
-                head=args.head,
-                tail=args.tail,
-                duration=args.duration,
-                chunk_override=args.chunk_size,
+                presets=presets,
             )
         except Exception as e:
             print(f"  ERROR on {wav.name}: {e}")
@@ -165,7 +130,6 @@ def cmd_vst_list(args):
     registry = VSTRegistry.load()
 
     if args.all:
-        # Show everything including uninspected and instruments
         for name in sorted(registry.plugins):
             info = registry.plugins[name]
             if info.get("instrument"):
@@ -176,7 +140,6 @@ def cmd_vst_list(args):
                 status = "not inspected"
             print(f"  {name:30} {status:>16}   {info.get('type', '?')}")
     else:
-        # Show only inspected effects, grouped by category
         categories = registry.list_by_category()
         if not categories:
             print("No inspected effects yet. Use 'vst show <name>' to inspect a plugin.")
@@ -199,7 +162,6 @@ def cmd_vst_show(args):
         print(f"Plugin '{args.name}' not found in registry.")
         sys.exit(1)
 
-    # Lazy inspect if not yet loaded
     if "parameters" not in info and "instrument" not in info:
         info = registry.inspect(args.name)
 
@@ -255,17 +217,11 @@ def main():
     sub = parser.add_subparsers(dest="command")
 
     # apply
-    p_apply = sub.add_parser("apply", help="Apply transition(s) to an audio file")
+    p_apply = sub.add_parser("apply", help="Apply preset(s) to an audio file")
     p_apply.add_argument("input", help="Input WAV file")
-    p_apply.add_argument("preset", nargs="?", help="Preset name or path (v1)")
-    p_apply.add_argument("--presets", help="Comma-separated v2 preset names to chain (e.g., 'v2/shimmer_emerge,v2/phaser_tail')")
-    p_apply.add_argument("--head", help="Head transition preset (v1)")
-    p_apply.add_argument("--tail", help="Tail transition preset (v1)")
+    p_apply.add_argument("preset_positional", nargs="?", help="Preset name")
+    p_apply.add_argument("--preset", help="Preset name (comma-separated to chain multiple)")
     p_apply.add_argument("-o", "--output", help="Output WAV file")
-    p_apply.add_argument("--duration", type=float, help="Override duration (seconds)")
-    p_apply.add_argument("--head-duration", type=float, help="Head transition duration")
-    p_apply.add_argument("--tail-duration", type=float, help="Tail transition duration")
-    p_apply.add_argument("--chunk-size", type=int, help="Automation chunk size in samples (64–4096)")
     p_apply.set_defaults(func=cmd_apply)
 
     # list
@@ -273,14 +229,10 @@ def main():
     p_list.set_defaults(func=cmd_list)
 
     # batch
-    p_batch = sub.add_parser("batch", help="Apply transition to all WAVs in a directory")
+    p_batch = sub.add_parser("batch", help="Apply preset to all WAVs in a directory")
     p_batch.add_argument("input_dir", help="Input directory")
-    p_batch.add_argument("preset", nargs="?", help="Preset name or path")
-    p_batch.add_argument("--head", help="Head transition preset")
-    p_batch.add_argument("--tail", help="Tail transition preset")
+    p_batch.add_argument("--preset", required=True, help="Preset name (comma-separated to chain)")
     p_batch.add_argument("-o", "--output", help="Output directory")
-    p_batch.add_argument("--duration", type=float, help="Override duration (seconds)")
-    p_batch.add_argument("--chunk-size", type=int, help="Automation chunk size in samples")
     p_batch.set_defaults(func=cmd_batch)
 
     # new
@@ -289,7 +241,7 @@ def main():
     p_new.add_argument(
         "--template",
         default="blank",
-        choices=["blank", "head_fade", "tail_fade"],
+        choices=["blank", "head_swell", "tail_decay"],
         help="Template to start from (default: blank)",
     )
     p_new.set_defaults(func=cmd_new)

@@ -1,29 +1,12 @@
 {
   "name": "shimmer_emerge",
   "description": "Ethereal shimmer swell builds up to track start",
-  "regions": [
-    {
-      "id": "reverbed",
-      "input_range": { "start_seconds": 0, "end_seconds": 2.0 },
-      "capture_seconds": 10.0,
-      "effects": [
-        { "plugin": "ValhallaShimmer", "params": { "wetdry": 1.0, "size": 0.8 } }
-      ]
-    },
-    {
-      "id": "swell",
-      "input": "reverbed",
-      "reverse": true,
-      "trim_end_seconds": 2.0,
-      "placement": "start",
-      "effects": [
-        {
-          "type": "Gain",
-          "automation": {
-            "gain_db": { "from": -40, "to": 0, "curve": "ease_out" }
-          }
-        }
-      ]
-    }
-  ]
+  "target": "head",
+  "duration": 2.0,
+  "mode": "swell",
+  "capture_seconds": 10.0,
+  "effects": [
+    { "plugin": "ValhallaShimmer", "params": { "wetdry": 1.0, "size": 0.8 } }
+  ],
+  "fade": { "from": -40, "to": 0, "curve": "ease_out" }
 }

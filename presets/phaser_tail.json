@@ -1,27 +1,17 @@
 {
   "name": "phaser_tail",
   "description": "Phaser intensifies as track fades out",
-  "regions": [
+  "target": "tail",
+  "duration": 4.0,
+  "effects": [
     {
-      "id": "phaser",
-      "input_range": { "start_seconds": -4.0, "end_seconds": 0 },
-      "placement": "replace",
-      "effects": [
-        {
-          "type": "Phaser",
-          "params": { "depth": 1.0, "feedback": 0.5 },
-          "automation": {
-            "rate_hz": { "from": 0.5, "to": 4.0, "curve": "exponential" },
-            "mix": { "from": 0, "to": 1.0 }
-          }
-        },
-        {
-          "type": "Gain",
-          "automation": {
-            "gain_db": { "from": 0, "to": -60, "start_percent": 0.5 }
-          }
-        }
-      ]
+      "type": "Phaser",
+      "params": { "depth": 1.0, "feedback": 0.5 },
+      "automation": {
+        "rate_hz": { "from": 0.5, "to": 4.0, "curve": "exponential" },
+        "mix": { "from": 0, "to": 1.0 }
+      }
     }
-  ]
+  ],
+  "fade": { "from": 0, "to": -60, "start_percent": 0.5 }
 }

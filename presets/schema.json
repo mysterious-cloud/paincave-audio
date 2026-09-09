@@ -1,150 +1,132 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Pain Cave Audio Transition Preset",
-  "description": "Defines an audio transition effect chain with parameter automation",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pain Cave Audio Preset",
+  "description": "Audio transition preset — mode-based processing (effect, swell, decay)",
   "type": "object",
-  "required": ["name", "effects"],
+  "required": ["name", "target", "duration", "effects"],
   "properties": {
     "name": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$",
-      "description": "Identifier (lowercase, underscores)"
+      "description": "Unique preset identifier"
     },
     "description": {
       "type": "string",
       "description": "Human-readable description"
     },
-    "region": {
+    "target": {
       "type": "string",
       "enum": ["head", "tail"],
-      "default": "tail",
-      "description": "head = intro, tail = outro"
+      "description": "'head' = first N seconds, 'tail' = last N seconds"
     },
     "duration": {
-      "type": "object",
-      "properties": {
-        "default_seconds": { "type": "number", "minimum": 0.1, "default": 5 },
-        "min_seconds": { "type": "number", "minimum": 0.1 },
-        "max_seconds": { "type": "number", "minimum": 0.1 }
-      }
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Seconds to extract from target end"
     },
-    "processing": {
-      "type": "object",
-      "properties": {
-        "mode": {
-          "type": "string",
-          "enum": ["forward", "reverse_process_reverse", "parallel_blend"],
-          "default": "forward"
-        },
-        "blend": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 1.0,
-          "default": 0.5,
-          "description": "Blend ratio for parallel_blend mode"
-        },
-        "chunk_samples": {
-          "type": "integer",
-          "minimum": 64,
-          "maximum": 4096,
-          "default": 512,
-          "description": "Automation resolution in samples"
-        },
-        "pad_seconds": {
-          "type": "number",
-          "minimum": 0.0,
-          "default": 0.0,
-          "description": "Silence padding in seconds for effect build/decay"
-        }
-      }
+    "mode": {
+      "type": "string",
+      "enum": ["effect", "swell", "decay"],
+      "default": "effect",
+      "description": "Processing mode: effect (in-place), swell (reverse reverb build), decay (reverb tail)"
+    },
+    "capture_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Seconds of silence to append for reverb/delay tail capture (required for swell/decay)"
     },
     "effects": {
       "type": "array",
       "items": { "$ref": "#/$defs/effect" },
-      "description": "Ordered effect chain"
+      "description": "Effects chain (applied serially)"
     },
-    "master": {
-      "type": "object",
-      "properties": {
-        "volume": { "$ref": "#/$defs/envelope" },
-        "dry_wet": { "$ref": "#/$defs/envelope" }
-      },
-      "description": "Master output envelopes"
+    "fade": {
+      "$ref": "#/$defs/envelope",
+      "description": "Volume envelope applied to output (dB values, compiled to Gain)"
+    },
+    "crossfade_ms": {
+      "type": "number",
+      "minimum": 0,
+      "default": 20,
+      "description": "Crossfade at boundaries to prevent clicks (milliseconds)"
     }
   },
+  "if": {
+    "properties": { "mode": { "enum": ["swell", "decay"] } },
+    "required": ["mode"]
+  },
+  "then": {
+    "required": ["capture_seconds"]
+  },
   "$defs": {
-    "envelope": {
+    "effect": {
       "type": "object",
-      "required": ["start", "end"],
       "properties": {
-        "start": { "type": "number", "description": "Value at region start" },
-        "end": { "type": "number", "description": "Value at region end" },
-        "curve": {
+        "type": {
           "type": "string",
-          "enum": ["linear", "exponential", "logarithmic", "s_curve", "ease_in", "ease_out", "ease_in_out", "step"],
-          "default": "linear"
+          "description": "Built-in effect type (e.g., 'Gain', 'Reverb', 'Phaser')"
         },
-        "delay": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 1.0,
-          "default": 0.0,
-          "description": "Delay start as fraction of region duration"
+        "plugin": {
+          "type": "string",
+          "description": "VST plugin short name from effects registry"
         },
-        "duration": {
-          "type": "number",
-          "minimum": 0.0,
-          "maximum": 1.0,
-          "default": 1.0,
-          "description": "Envelope active duration as fraction of region"
+        "path": {
+          "type": "string",
+          "description": "Direct path to VST3/AU plugin"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              { "type": "string" },
+              { "type": "boolean" }
+            ]
+          },
+          "description": "Static effect parameters"
+        },
+        "automation": {
+          "$ref": "#/$defs/automation",
+          "description": "Animated parameters"
         }
       }
     },
-    "effect": {
+    "automation": {
       "type": "object",
-      "oneOf": [
-        {
-          "required": ["type"],
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "Reverb", "Delay", "Chorus", "Phaser",
-                "Compressor", "Gain", "Limiter",
-                "Distortion", "Bitcrush",
-                "HighpassFilter", "LowpassFilter",
-                "HighShelfFilter", "LowShelfFilter",
-                "PeakFilter", "LadderFilter",
-                "Convolution", "NoiseGate",
-                "PitchShift", "Resample", "Clipping",
-                "MP3Compressor", "GSMFullRateCompressor"
-              ]
-            }
-          }
-        },
-        {
-          "required": ["plugin"],
-          "properties": {
-            "plugin": { "type": "string", "description": "VST registry short name" }
-          }
-        },
-        {
-          "required": ["path"],
-          "properties": {
-            "path": { "type": "string", "description": "Direct path to VST3/AU plugin" }
-          }
-        }
-      ],
+      "additionalProperties": { "$ref": "#/$defs/envelope" },
+      "description": "Map of parameter name to envelope"
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["from", "to"],
       "properties": {
-        "params": {
-          "type": "object",
-          "additionalProperties": { "type": "number" },
-          "description": "Static parameter values"
+        "from": {
+          "type": "number",
+          "description": "Value at start"
         },
-        "automation": {
-          "type": "object",
-          "additionalProperties": { "$ref": "#/$defs/envelope" },
-          "description": "Animated parameters"
+        "to": {
+          "type": "number",
+          "description": "Value at end"
+        },
+        "curve": {
+          "type": "string",
+          "enum": ["linear", "exponential", "logarithmic", "s_curve", "ease_in", "ease_out", "ease_in_out", "step"],
+          "default": "linear",
+          "description": "Interpolation curve type"
+        },
+        "start_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0,
+          "description": "When automation begins (0-1 fraction of section duration)"
+        },
+        "end_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1,
+          "description": "When automation ends (0-1 fraction of section duration)"
         }
       }
     }

@@ -3,3 +3,6 @@
 __pycache__/
 .claude/
 vst-registry.json
+.idea/
+.DS_Store
+.claude/

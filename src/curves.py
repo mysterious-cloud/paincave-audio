@@ -3,17 +3,17 @@
 import numpy as np
 
 
-def is_v2_envelope(envelope: dict) -> bool:
-    """Check if envelope uses v2 format (from/to) vs v1 (start/end)."""
-    return "from" in envelope and "to" in envelope
+def normalize_envelope(envelope: dict) -> dict:
+    """Normalize envelope to internal format (start/end/delay/duration).
 
+    Presets use: { from, to, curve, start_percent, end_percent }
+    Engine uses: { start, end, curve, delay, duration }
 
-def envelope_v2_to_v1(envelope: dict) -> dict:
-    """Convert v2 envelope format to v1 for processing.
-
-    V2: { from, to, curve, start_percent, end_percent }
-    V1: { start, end, curve, delay, duration }
+    If already in engine format (has 'start' key), returns as-is.
     """
+    if "start" in envelope:
+        return envelope
+
     start_percent = envelope.get("start_percent", 0)
     end_percent = envelope.get("end_percent", 1.0)
 
@@ -43,8 +43,7 @@ def interpolate(start: float, end: float, t: np.ndarray, curve: str = "linear") 
         return start + diff * t
 
     if curve == "exponential":
-        # True exponential: steep ramp at the end, natural for filter sweeps
-        k = 4.0  # steepness factor
+        k = 4.0
         return start + diff * (np.expm1(k * t) / np.expm1(k))
 
     if curve == "logarithmic":
@@ -69,16 +68,10 @@ def generate_envelope(envelope: dict, num_samples: int) -> np.ndarray:
     """
     Generate an envelope as a 1D array of values over num_samples.
 
-    Supports both V1 and V2 envelope formats:
-
-    V1: { start, end, curve, delay, duration }
-    V2: { from, to, curve, start_percent, end_percent }
-
+    Accepts both preset format (from/to) and engine format (start/end).
     Returns shape (num_samples,) array.
     """
-    # Convert v2 to v1 format if needed
-    if is_v2_envelope(envelope):
-        envelope = envelope_v2_to_v1(envelope)
+    envelope = normalize_envelope(envelope)
 
     start = envelope["start"]
     end = envelope["end"]
@@ -89,7 +82,6 @@ def generate_envelope(envelope: dict, num_samples: int) -> np.ndarray:
     t_global = np.linspace(0, 1, num_samples)
     result = np.full(num_samples, start, dtype=np.float64)
 
-    # Find active region
     active_start = delay
     active_end = delay + duration
     mask = (t_global >= active_start) & (t_global <= active_end)
@@ -98,7 +90,6 @@ def generate_envelope(envelope: dict, num_samples: int) -> np.ndarray:
         t_local = (t_global[mask] - active_start) / max(duration, 1e-10)
         result[mask] = interpolate(start, end, t_local, curve)
 
-    # After envelope ends, hold at end value
     past_end = t_global > active_end
     result[past_end] = end
 
@@ -106,13 +97,8 @@ def generate_envelope(envelope: dict, num_samples: int) -> np.ndarray:
 
 
 def interpolate_single(envelope: dict, t: float) -> float:
-    """Interpolate a single value from an envelope at normalized time t.
-
-    Supports both V1 and V2 envelope formats.
-    """
-    # Convert v2 to v1 format if needed
-    if is_v2_envelope(envelope):
-        envelope = envelope_v2_to_v1(envelope)
+    """Interpolate a single value from an envelope at normalized time t."""
+    envelope = normalize_envelope(envelope)
 
     start = envelope["start"]
     end = envelope["end"]
