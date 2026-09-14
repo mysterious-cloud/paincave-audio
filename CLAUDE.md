@@ -2,6 +2,8 @@
 
 # AI rules — paincave-audio
 
+**PARKED — not used by the Pain Cave product.** Do not start, propose or expand work in this repo unless the owner explicitly asks. See README → Status.
+
 Project-wide rules, architecture and plans: ../paincave/CLAUDE.md, ../paincave/docs/
 
 ## Presets are data, not code

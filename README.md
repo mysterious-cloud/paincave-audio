@@ -2,15 +2,11 @@
 
 Applies head/tail transitions (effects, reverse-reverb swells, decay tails) to SUNO-generated WAVs using Spotify Pedalboard. Transitions are JSON presets.
 
-## Pipeline role
-
-SUNO → **paincave-audio** → paincave-analysis → paincave-thumbnail
-
-Orchestrated from the main repo: `../paincave/bin/import.sh <wav> --preset <name>` runs this step first (skipped without `--preset`); `../paincave/bin/audio.sh` passes arguments straight to this CLI.
-
 ## Status
 
-Active.
+> **Parked (2026-09-14) — not used by the Pain Cave product.** No app code calls it, no track in the catalog depends on it, and the default import skips it. It only runs if someone passes `--preset` to `../paincave/bin/import.sh` (or uses `../paincave/bin/audio.sh` by hand). **Don't spend time here** unless the owner reopens it; decision in [../paincave/docs/plan.md](../paincave/docs/plan.md#decisions).
+
+What it is: an optional sound-design step that applies head/tail transitions before analysis (SUNO → *paincave-audio, optional* → paincave-analysis). Its last state (2026-09-14): 69 passing tests, shipped presets working.
 
 ## Setup
 
@@ -47,6 +43,14 @@ Without `-o`, `apply` writes `<input>_<preset>.wav` next to the input and `batch
 `"plugin"` effects resolve through `vst-registry.json` (machine-local, gitignored). `vst scan` scans `/Library/Audio/Plug-Ins/{VST3,Components}` and the same paths under `~`.
 
 `phaser_*` presets use built-in effects only. `shimmer_emerge` and `shimmer_wash` need the third-party ValhallaShimmer plugin installed and a prior `bin/transition vst scan`.
+
+## Known issues (not being worked on)
+
+- Over-full-scale samples are recorded in `<output>.wav.json` but not reported.
+- Decay on a head target replays the region's last `crossfade_ms` (default 20 ms) after the tail.
+- Float WAV masters differ between identical runs (libsndfile header timestamp), so output SHA-256 isn't reproducible.
+- Scanned VST registry defaults are normalized `raw_value`s applied in plugin units (wrong where a range isn't 0–1, e.g. ValhallaSupermassive `mix` 0–100; no shipped preset uses those plugins).
+- Swell/decay renders were checked numerically, never by listening.
 
 ## Tests
 
