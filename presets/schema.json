@@ -68,7 +68,7 @@
         },
         "plugin": {
           "type": "string",
-          "description": "VST plugin short name from effects registry"
+          "description": "VST plugin short name from vst-registry.json"
         },
         "path": {
           "type": "string",

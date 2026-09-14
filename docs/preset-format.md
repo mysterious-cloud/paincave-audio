@@ -28,7 +28,7 @@ Presets are flat JSON files defining audio transitions. Each preset targets one 
 | `duration` | Yes | — | Seconds to extract from target end |
 | `mode` | No | `"effect"` | Processing mode |
 | `capture_seconds` | swell/decay | — | Seconds of silence to append for reverb/delay tail capture |
-| `effects` | Yes | — | Effects chain (same format as always) |
+| `effects` | Yes | — | Effects chain, applied serially (see Effects Format) |
 | `fade` | No | — | Volume envelope in dB applied to output |
 | `crossfade_ms` | No | `20` | Crossfade at boundaries to prevent clicks |
 
@@ -42,7 +42,7 @@ Presets are flat JSON files defining audio transitions. Each preset targets one 
 4. Crossfade at boundaries
 5. Replace target section in-place
 
-Result: same track length.
+Result: same track length, less crossfade overlap (`crossfade_ms` per boundary).
 
 ### `swell` — Reverse reverb build
 
@@ -54,7 +54,7 @@ Result: same track length.
 6. Apply fade envelope (shapes swell volume)
 7. Insert before target section with crossfade
 
-Result: track grows by ~`capture_seconds`. Swell builds from silence into clean track.
+Result: track grows by `capture_seconds` minus `crossfade_ms`. Swell builds from silence into clean track.
 
 ### `decay` — Reverb/effect tail
 
@@ -62,9 +62,9 @@ Result: track grows by ~`capture_seconds`. Swell builds from silence into clean 
 2. Append `capture_seconds` of silence
 3. Process through effects chain
 4. Apply fade to tail portion only (after source section ends)
-5. Crossfade at start of processed section
+5. Crossfade into the processed section (tail target) or out of it into the rest of the track (head target)
 
-Result: track grows by `capture_seconds`. Original ending transitions into reverb tail.
+Result: track grows by `capture_seconds` minus `crossfade_ms`. Original ending transitions into reverb tail.
 
 ## Fade Semantics by Mode
 

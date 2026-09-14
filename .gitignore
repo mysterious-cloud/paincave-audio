@@ -1,8 +1,9 @@
 *.wav
 .venv/
+venv/
 __pycache__/
+.pytest_cache/
 .claude/
 vst-registry.json
 .idea/
 .DS_Store
-.claude/
