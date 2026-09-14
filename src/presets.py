@@ -25,6 +25,7 @@ def validate_preset(preset: dict) -> None:
     Raises ValueError with field path and reason on failure.
     """
     try:
+        json.dumps(preset, allow_nan=False)
         validate(instance=preset, schema=_load_schema())
     except ValidationError as e:
         path = " → ".join(str(p) for p in e.absolute_path) or "(root)"

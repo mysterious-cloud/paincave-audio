@@ -1,9 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Pain Cave Audio Preset",
-  "description": "Audio transition preset — mode-based processing (effect, swell, decay)",
+  "description": "Audio transition preset \u2014 mode-based processing (effect, swell, decay)",
   "type": "object",
-  "required": ["name", "target", "duration", "effects"],
+  "required": [
+    "name",
+    "target",
+    "duration",
+    "effects"
+  ],
   "properties": {
     "name": {
       "type": "string",
@@ -16,7 +21,10 @@
     },
     "target": {
       "type": "string",
-      "enum": ["head", "tail"],
+      "enum": [
+        "head",
+        "tail"
+      ],
       "description": "'head' = first N seconds, 'tail' = last N seconds"
     },
     "duration": {
@@ -26,7 +34,11 @@
     },
     "mode": {
       "type": "string",
-      "enum": ["effect", "swell", "decay"],
+      "enum": [
+        "effect",
+        "swell",
+        "decay"
+      ],
       "default": "effect",
       "description": "Processing mode: effect (in-place), swell (reverse reverb build), decay (reverb tail)"
     },
@@ -37,7 +49,9 @@
     },
     "effects": {
       "type": "array",
-      "items": { "$ref": "#/$defs/effect" },
+      "items": {
+        "$ref": "#/$defs/effect"
+      },
       "description": "Effects chain (applied serially)"
     },
     "fade": {
@@ -52,11 +66,22 @@
     }
   },
   "if": {
-    "properties": { "mode": { "enum": ["swell", "decay"] } },
-    "required": ["mode"]
+    "properties": {
+      "mode": {
+        "enum": [
+          "swell",
+          "decay"
+        ]
+      }
+    },
+    "required": [
+      "mode"
+    ]
   },
   "then": {
-    "required": ["capture_seconds"]
+    "required": [
+      "capture_seconds"
+    ]
   },
   "$defs": {
     "effect": {
@@ -78,9 +103,15 @@
           "type": "object",
           "additionalProperties": {
             "oneOf": [
-              { "type": "number" },
-              { "type": "string" },
-              { "type": "boolean" }
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
             ]
           },
           "description": "Static effect parameters"
@@ -89,16 +120,38 @@
           "$ref": "#/$defs/automation",
           "description": "Animated parameters"
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "plugin"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        }
+      ]
     },
     "automation": {
       "type": "object",
-      "additionalProperties": { "$ref": "#/$defs/envelope" },
+      "additionalProperties": {
+        "$ref": "#/$defs/envelope"
+      },
       "description": "Map of parameter name to envelope"
     },
     "envelope": {
       "type": "object",
-      "required": ["from", "to"],
+      "required": [
+        "from",
+        "to"
+      ],
       "properties": {
         "from": {
           "type": "number",
@@ -110,7 +163,16 @@
         },
         "curve": {
           "type": "string",
-          "enum": ["linear", "exponential", "logarithmic", "s_curve", "ease_in", "ease_out", "ease_in_out", "step"],
+          "enum": [
+            "linear",
+            "exponential",
+            "logarithmic",
+            "s_curve",
+            "ease_in",
+            "ease_out",
+            "ease_in_out",
+            "step"
+          ],
           "default": "linear",
           "description": "Interpolation curve type"
         },
@@ -129,6 +191,13 @@
           "description": "When automation ends (0-1 fraction of section duration)"
         }
       }
+    }
+  },
+  "else": {
+    "not": {
+      "required": [
+        "capture_seconds"
+      ]
     }
   }
 }

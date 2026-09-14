@@ -1,5 +1,11 @@
 """Audio processing engine — mode-based with per-chunk automation."""
 
+import hashlib
+import importlib.metadata
+import json
+import os
+import tempfile
+
 import numpy as np
 import soundfile as sf
 from pathlib import Path
@@ -67,6 +73,8 @@ def process_with_automation(
             processed = chunk
             for inst in instances:
                 processed = inst(processed, sample_rate, reset=False)
+        if processed.shape != chunk.shape or not np.isfinite(processed).all():
+            raise ValueError("Effect changed sample count/channels or produced non-finite audio")
         output_chunks.append(processed)
 
     return np.concatenate(output_chunks, axis=1)
@@ -150,6 +158,19 @@ def crossfade(a: np.ndarray, b: np.ndarray, crossfade_samples: int) -> np.ndarra
     return np.concatenate([result_a, overlap, result_b], axis=1)
 
 
+def replace_section(audio: np.ndarray, start: int, end: int, section: np.ndarray, fade_samples: int) -> np.ndarray:
+    """Blend processed and original samples at the same positions; never trim time."""
+    section = section.copy()
+    width = min(fade_samples, (end - start) // 2, section.shape[1] // 2)
+    if width > 0:
+        ramp = np.linspace(0, 1, width)[np.newaxis, :]
+        if start > 0:
+            section[:, :width] = audio[:, start:start + width] * (1 - ramp) + section[:, :width] * ramp
+        if end < audio.shape[1]:
+            section[:, -width:] = section[:, -width:] * (1 - ramp) + audio[:, end - width:end] * ramp
+    return np.concatenate([audio[:, :start], section, audio[:, end:]], axis=1)
+
+
 def process_preset(
     audio: np.ndarray,
     original: np.ndarray,
@@ -171,10 +192,23 @@ def process_preset(
     Returns:
         (processed_audio, new_head_offset)
     """
+    from presets import validate_preset
+    validate_preset(preset)
+    if (audio.ndim != 2 or original.ndim != 2 or audio.shape[0] != original.shape[0]
+            or not audio.shape[1] or not original.shape[1] or not np.isfinite(audio).all()
+            or not np.isfinite(sample_rate) or sample_rate <= 0):
+        raise ValueError("Processing requires nonempty finite audio and a positive sample rate")
+    if not 0 <= head_offset < audio.shape[1]:
+        raise ValueError("Invalid source head offset")
     target = preset["target"]
     duration = preset["duration"]
     mode = preset.get("mode", "effect")
-    dur_samples = min(int(duration * sample_rate), original.shape[1])
+    available = audio.shape[1] - head_offset if target == "head" else audio.shape[1]
+    dur_samples = min(int(duration * sample_rate), original.shape[1], available)
+    if dur_samples < 1:
+        raise ValueError("Preset duration is shorter than one sample")
+    if mode == "effect" and preset.get("capture_seconds", 0):
+        raise ValueError("Capture seconds require swell or decay mode")
     xf_ms = preset.get("crossfade_ms", DEFAULT_CROSSFADE_MS)
     xf_samples = int(xf_ms / 1000.0 * sample_rate)
 
@@ -184,12 +218,16 @@ def process_preset(
         end = start + dur_samples
         section = audio[:, start:end].copy()
     else:  # tail
-        section = audio[:, -dur_samples:].copy()
+        start = audio.shape[1] - dur_samples
+        end = audio.shape[1]
+        section = audio[:, start:end].copy()
 
     # Append capture silence for swell/decay
     capture = preset.get("capture_seconds", 0)
     if capture > 0:
         capture_samples = int(capture * sample_rate)
+        if capture_samples < 1:
+            raise ValueError("Capture duration is shorter than one sample")
         silence = np.zeros((section.shape[0], capture_samples))
         section = np.concatenate([section, silence], axis=1)
 
@@ -201,18 +239,7 @@ def process_preset(
     # Mode-specific pipeline
     if mode == "effect":
         section = apply_fade(section, sample_rate, preset.get("fade"))
-        # Replace target section in-place with crossfade at boundaries
-        if target == "head":
-            before = audio[:, :head_offset]
-            after = audio[:, head_offset + dur_samples:]
-            # Crossfade at entry boundary
-            mid = crossfade(before, section, xf_samples) if before.shape[1] > 0 else section
-            # Crossfade at exit boundary
-            audio = crossfade(mid, after, xf_samples) if after.shape[1] > 0 else mid
-        else:
-            before = audio[:, :-dur_samples]
-            # Crossfade at entry boundary
-            audio = crossfade(before, section, xf_samples) if before.shape[1] > 0 else section
+        audio = replace_section(audio, start, end, section, xf_samples)
         return audio, head_offset
 
     elif mode == "swell":
@@ -228,27 +255,22 @@ def process_preset(
             before = audio[:, :insert_at]
             after = audio[:, insert_at:]
             audio = np.concatenate([before, crossfade(section, after, xf_samples)], axis=1)
-            new_offset = head_offset + section.shape[1]
+            overlap = min(xf_samples, section.shape[1], after.shape[1])
+            new_offset = head_offset + section.shape[1] - overlap
         else:
             insert_at = audio.shape[1] - dur_samples
             before = audio[:, :insert_at]
             after = audio[:, insert_at:]
             audio = np.concatenate([before, crossfade(section, after, xf_samples)], axis=1)
-            new_offset = head_offset
+            overlap = min(xf_samples, section.shape[1], after.shape[1])
+            new_offset = head_offset + section.shape[1] - overlap if insert_at <= head_offset else head_offset
         return audio, new_offset
 
     elif mode == "decay":
         source_samples = dur_samples
         # Apply fade to tail portion only (capture section, not source)
         section = apply_fade(section, sample_rate, preset.get("fade"), "tail_only", source_samples)
-        # Replace target section with expanded result (source + tail)
-        if target == "tail":
-            before = audio[:, :-dur_samples]
-            audio = crossfade(before, section, xf_samples)
-        else:
-            after = audio[:, head_offset + dur_samples:]
-            before = audio[:, :head_offset]
-            audio = np.concatenate([before, crossfade(section, after, xf_samples)], axis=1)
+        audio = replace_section(audio, start, end, section, xf_samples)
         return audio, head_offset
 
     raise ValueError(f"Unknown mode: {mode}")
@@ -268,16 +290,25 @@ def apply_transition(
         presets: List of preset names/paths/dicts to apply in order
         registry: VST registry
     """
-    from presets import load_preset
+    from presets import load_preset, validate_preset
 
-    input_path = Path(input_path)
-    output_path = Path(output_path)
+    input_path = Path(input_path).resolve(strict=True)
+    output_path = Path(output_path).absolute()
+    provenance_path = output_path.with_suffix(output_path.suffix + ".json")
+    if input_path.suffix.lower() != ".wav" or output_path.suffix.lower() != ".wav":
+        raise ValueError("Audio preparation requires WAV input and output")
+    if output_path.exists() or output_path.is_symlink() or provenance_path.exists() or provenance_path.is_symlink():
+        raise FileExistsError("Output or provenance already exists; choose a new derived master path")
+    input_sha = _sha256(input_path)
+    resolved_presets = []
 
     if registry is None:
         registry = VSTRegistry.load_or_empty()
 
     audio, sr = sf.read(str(input_path), always_2d=True)
     audio = audio.T  # -> (channels, samples)
+    if not audio.shape[1] or not np.isfinite(audio).all():
+        raise ValueError("Audio must contain nonempty finite samples")
 
     print(f"Loaded {input_path.name}: {audio.shape[0]}ch, {sr}Hz, {audio.shape[1]/sr:.1f}s")
 
@@ -290,13 +321,49 @@ def apply_transition(
         else:
             preset = preset_ref
 
+        validate_preset(preset)
+        resolved_presets.append(preset)
         print(f"Applying preset: {preset.get('name', '?')}")
         audio, head_offset = process_preset(audio, original, sr, preset, registry, head_offset)
 
+    if not np.isfinite(audio).all():
+        raise ValueError("Processing produced non-finite audio")
+    if _sha256(input_path) != input_sha:
+        raise ValueError("Source changed during processing")
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    sf.write(str(output_path), audio.T, sr)
-    copy_metadata(input_path, output_path)
+    with tempfile.TemporaryDirectory(prefix=".audio-", dir=output_path.parent) as tmp:
+        staged = Path(tmp) / "master.wav"
+        # Float WAV retains headroom instead of silently clipping/quantizing to PCM16.
+        sf.write(str(staged), audio.T, sr, subtype="FLOAT")
+        copy_metadata(input_path, staged)
+        record = {
+            "version": 1, "inputName": input_path.name, "inputSha256": input_sha,
+            "outputSha256": _sha256(staged), "sampleRate": sr, "channels": audio.shape[0],
+            "inputFrames": original.shape[1], "outputFrames": audio.shape[1],
+            "headOffsetFrames": head_offset, "samplePeak": float(np.max(np.abs(audio))),
+            "samplesAboveFullScale": int(np.count_nonzero(np.abs(audio) > 1)),
+            "presets": resolved_presets,
+            "pluginRegistry": {name: info for name, info in registry.plugins.items()
+                               if any(effect.get("plugin") == name or effect.get("path") == info.get("path")
+                                      for preset in resolved_presets for effect in preset["effects"])},
+            "tools": {name: importlib.metadata.version(name) for name in ("numpy", "soundfile", "pedalboard")},
+            "toolSources": {name: _sha256(Path(__file__).parent / name) for name in ("core.py", "effects.py", "curves.py", "presets.py", "wav_metadata.py", "vst_registry.py")},
+        }
+        staged_record = Path(tmp) / "processing.json"
+        staged_record.write_text(json.dumps(record, indent=2, sort_keys=True, allow_nan=False) + "\n")
+        # Create-only links avoid races and never overwrite the source or earlier output.
+        os.link(staged_record, provenance_path)
+        try:
+            os.link(staged, output_path)
+        except BaseException:
+            provenance_path.unlink()
+            raise
 
     print(f"Written {output_path.name}: {audio.shape[1]/sr:.1f}s")
 
     return output_path
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()

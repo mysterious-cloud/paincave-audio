@@ -69,6 +69,7 @@ def cmd_batch(args):
         return
 
     print(f"Processing {len(wav_files)} files...")
+    failures = 0
     for wav in wav_files:
         out_path = output_dir / wav.name
         try:
@@ -78,9 +79,12 @@ def cmd_batch(args):
                 presets=presets,
             )
         except Exception as e:
-            print(f"  ERROR on {wav.name}: {e}")
+            failures += 1
+            print(f"  ERROR on {wav.name}: {e}", file=sys.stderr)
 
-    print(f"\nDone! Output: {output_dir}")
+    print(f"\nProcessed {len(wav_files) - failures}; failed {failures}. Output: {output_dir}")
+    if failures:
+        raise SystemExit(1)
 
 
 def cmd_new(args):

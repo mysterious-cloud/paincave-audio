@@ -38,7 +38,7 @@ bin/transition vst search reverb
 bin/transition vst search --param wetdry
 ```
 
-Without `-o`, `apply` writes `<input>_<preset>.wav` next to the input and `batch` writes to `<input_dir>/processed/`. WAV INFO metadata is copied to the output.
+Without `-o`, `apply` writes `<input>_<preset>.wav` next to the input and `batch` writes to `<input_dir>/processed/`. WAV INFO metadata is copied to the output. Output is float32 WAV (headroom retained), plus `<output>.wav.json` with source/output SHA-256, sample counts, source head offset, sample peak/clipping count, resolved presets/plugin registry entries and tool versions/digests. Existing output or provenance paths are rejected, including the input itself. Staged processing failures never overwrite source audio. Batch failures return a nonzero exit status; invalid or unknown preset plugin parameters (including automation names) abort processing (registry defaults that don't fit the plugin are skipped with a warning).
 
 ## Presets
 

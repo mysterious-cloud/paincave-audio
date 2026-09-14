@@ -4,14 +4,15 @@ import sys
 
 from pedalboard import (
     Bitcrush, Chorus, Clipping, Compressor, Convolution, Delay,
-    Distortion, GSMFullRateCompressor, Gain, HighShelfFilter,
-    HighpassFilter, LadderFilter, Limiter, LowShelfFilter,
-    LowpassFilter, MP3Compressor, NoiseGate, PeakFilter, Phaser,
-    PitchShift, Resample, Reverb, load_plugin,
+    Distortion, Gain, HighShelfFilter, HighpassFilter, LadderFilter,
+    Limiter, LowShelfFilter, LowpassFilter, NoiseGate, PeakFilter,
+    Phaser, Reverb, load_plugin,
 )
 
 from vst_registry import VSTRegistry
 
+# PitchShift, Resample, MP3Compressor and GSMFullRateCompressor are not offered: they buffer
+# (latency) under chunked processing and return fewer frames, which processing rejects.
 BUILTIN_EFFECTS: dict[str, type] = {
     "Reverb": Reverb,
     "Delay": Delay,
@@ -30,33 +31,47 @@ BUILTIN_EFFECTS: dict[str, type] = {
     "LadderFilter": LadderFilter,
     "Convolution": Convolution,
     "NoiseGate": NoiseGate,
-    "PitchShift": PitchShift,
-    "Resample": Resample,
     "Clipping": Clipping,
-    "MP3Compressor": MP3Compressor,
-    "GSMFullRateCompressor": GSMFullRateCompressor,
 }
 
 
-def _apply_plugin_params(instance, registry: VSTRegistry | None, path: str, params: dict):
-    """Apply registry defaults first, then preset params on top."""
+def _default_fits(parameter, value) -> bool:
+    """True when a raw registry default already has the parameter's type (float, bool or a valid
+    choice). Otherwise pedalboard rejects it (bypass=0.0, program='0.0') or silently coerces it."""
+    if parameter.type is float:
+        return type(value) in (int, float)
+    return type(value) is parameter.type and (parameter.type is bool or value in parameter.valid_values)
+
+
+def _apply_plugin_params(instance, registry: VSTRegistry | None, path: str, params: dict, automation: dict):
+    """Apply registry defaults first (best effort, skipped with a warning), then preset params (strict)."""
+    # Plugins store unknown names as plain attributes without error, so a misspelled name would do nothing.
+    for k in (*params, *automation):
+        if k not in instance.parameters:
+            raise ValueError(f"Could not set plugin parameter {k}: plugin has no such parameter")
     if registry:
         # Find registry entry by path
         for info in registry.plugins.values():
             if info.get("path") == path and "parameters" in info:
                 for pname, pinfo in info["parameters"].items():
-                    if "default" in pinfo:
-                        try:
-                            setattr(instance, pname, pinfo["default"])
-                        except Exception as e:
-                            print(f"  Warning: could not set registry default {pname}: {e}", file=sys.stderr)
+                    if "default" not in pinfo:
+                        continue
+                    parameter = instance.parameters.get(pname)
+                    try:
+                        if parameter is None:
+                            raise KeyError("plugin no longer exposes this parameter")
+                        if not _default_fits(parameter, pinfo["default"]):
+                            raise TypeError(f"{pinfo['default']!r} does not match the plugin parameter type")
+                        setattr(instance, pname, pinfo["default"])
+                    except Exception as e:
+                        print(f"  Warning: skipped registry default {pname}: {e}", file=sys.stderr)
                 break
     # Preset params override registry defaults
     for k, v in params.items():
         try:
             setattr(instance, k, v)
         except Exception as e:
-            print(f"  Warning: could not set param {k}={v}: {e}", file=sys.stderr)
+            raise ValueError(f"Could not set plugin parameter {k}: {e}") from e
 
 
 def instantiate_effect(config: dict, registry: VSTRegistry | None = None) -> dict:
@@ -67,6 +82,8 @@ def instantiate_effect(config: dict, registry: VSTRegistry | None = None) -> dic
         instance — the Pedalboard plugin object
         automation — dict of parameter name → envelope
     """
+    if sum(name in config for name in ("type", "plugin", "path")) != 1:
+        raise ValueError("Each effect must specify exactly one of type, plugin or path")
     params = config.get("params", {})
     automation = config.get("automation", {})
 
@@ -84,7 +101,7 @@ def instantiate_effect(config: dict, registry: VSTRegistry | None = None) -> dic
             registry = VSTRegistry.load()
         path = registry.resolve(config["plugin"])
         instance = load_plugin(path)
-        _apply_plugin_params(instance, registry, path, params)
+        _apply_plugin_params(instance, registry, path, params, automation)
         return {"instance": instance, "automation": automation}
 
     # Direct path
@@ -92,7 +109,7 @@ def instantiate_effect(config: dict, registry: VSTRegistry | None = None) -> dic
         if registry is None:
             registry = VSTRegistry.load_or_empty()
         instance = load_plugin(config["path"])
-        _apply_plugin_params(instance, registry, config["path"], params)
+        _apply_plugin_params(instance, registry, config["path"], params, automation)
         return {"instance": instance, "automation": automation}
 
     raise ValueError(f"Effect config must have 'type', 'plugin', or 'path': {config}")

@@ -42,7 +42,7 @@ Presets are flat JSON files defining audio transitions. Each preset targets one 
 4. Crossfade at boundaries
 5. Replace target section in-place
 
-Result: track is shorter by `crossfade_ms` at each crossfaded boundary (one at file start/end; two for a head preset chained after a swell).
+Result: sample count is unchanged. Boundary blending combines original and processed samples at the same positions; it does not overlap adjacent timeline sections. `capture_seconds` is invalid in effect mode.
 
 ### `swell` — Reverse reverb build
 
@@ -64,7 +64,7 @@ Result: track grows by `capture_seconds` minus `crossfade_ms`. Swell builds from
 4. Apply fade to tail portion only (after source section ends)
 5. Crossfade into the processed section (tail target) or out of it into the rest of the track (head target)
 
-Result: track grows by `capture_seconds` minus `crossfade_ms`. Original ending transitions into reverb tail.
+Result: track grows by exactly the captured sample count. Replacement blends at the same source positions without shortening the track. Known issue (head target): the exit blend fades the region's last `crossfade_ms` back in after the tail, so that audio is heard twice.
 
 ## Fade Semantics by Mode
 
@@ -76,7 +76,7 @@ Result: track grows by `capture_seconds` minus `crossfade_ms`. Original ending t
 
 Multiple presets are applied via CLI: `--preset phaser_head,shimmer_emerge`
 
-The engine tracks a `head_offset` (samples prepended by swells) so each preset's `target` references original file positions. It advances by the full swell length, but the swell's crossfade overlaps the track by `crossfade_ms`, so a head preset chained after a swell starts `crossfade_ms` late. Tail presets always work from the end, naturally unaffected by head prepends.
+The engine tracks the source head offset in samples. Each head swell adds its inserted length **minus the actual clamped overlap**; later head effects therefore reach the correct source position. Tail presets operate on the evolving tail. Durations are quantized to sample counts; sub-sample durations are rejected.
 
 ## Effects Format
 
@@ -99,3 +99,9 @@ Use `"type"` for built-in Pedalboard effects, `"plugin"` for VST registry short 
 ```
 
 Curves: `linear`, `exponential`, `logarithmic`, `s_curve`, `ease_in`, `ease_out`, `ease_in_out`, `step`.
+
+## Validation and output safety (2026-09-14)
+
+Every effect must choose exactly one of `type`, `plugin` or `path`. Presets must contain finite numeric values. Explicit plugin `params` that cannot be set, plugin `params` or `automation` names the plugin does not expose, non-finite audio or a plugin that changes frame/channel count abort processing. Registry defaults are best effort: a default whose type does not match the plugin parameter (the registry stores raw values such as `bypass` 0.0 or `program` 0.0), or that the plugin rejects, is skipped with a stderr warning. A float default is applied as stored. Scanned defaults are the normalized `raw_value` and are applied as plugin units, so they are wrong where the range isn't 0–1 (e.g. ValhallaSupermassive `mix`, 0–100; no shipped preset uses it); hand-edited defaults may already be in plugin units. Variable-latency plugins that cannot satisfy this contract are not silently compensated, so `PitchShift`, `Resample`, `MP3Compressor` and `GSMFullRateCompressor` are not built-in types.
+
+Source WAVs and prior output files are never overwritten. Float32 derived WAVs retain headroom rather than clipping into implicit PCM16 output. A create-only JSON sidecar records exact sample counts/offsets, resolved preset chain and used registry entries, source/output SHA-256, dependency/source-code versions and over-full-scale sample count; nothing reports that count. The float WAV header carries a write timestamp, so identical runs produce different output SHA-256. Validate and listen to derived masters before adopting mastering targets. No normalization is applied.

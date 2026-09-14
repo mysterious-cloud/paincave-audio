@@ -327,5 +327,5 @@ class TestEdgeCases:
             "mode": "invalid",
             "effects": [],
         }
-        with pytest.raises(ValueError, match="Unknown mode"):
+        with pytest.raises(ValueError, match="Invalid preset at mode"):
             process_preset(audio, audio.copy(), SR, preset)
