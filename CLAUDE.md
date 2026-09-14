@@ -13,7 +13,7 @@ Project-wide rules, architecture and plans: ../paincave/CLAUDE.md, ../paincave/d
 ## VST registry
 
 - `vst-registry.json` is machine-local and gitignored. Never commit it.
-- `vst scan` only lists directories. Plugins load lazily in a subprocess (`vst show` or first use) so a crashing plugin can't take down the CLI.
+- `vst scan` only lists directories. Parameter inspection runs in a subprocess (`vst show` or first use), so a plugin that crashes on load gets marked with an error. Processing loads plugins in-process, and `path` effects skip inspection.
 - Registry `default` values are applied before preset `params`. Check them when a VST sounds wrong.
 
 ## Code

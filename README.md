@@ -27,11 +27,11 @@ uv sync
 ```bash
 bin/transition list
 bin/transition apply in.wav --preset phaser_head -o out.wav
-bin/transition apply in.wav --preset shimmer_emerge,phaser_tail -o out.wav   # chain
+bin/transition apply in.wav --preset phaser_head,phaser_tail -o out.wav   # chain
 bin/transition batch ./songs --preset phaser_tail -o ./processed
 bin/transition new my_preset --template head_swell   # blank | head_swell | tail_decay
 
-bin/transition vst scan                 # index plugin dirs into vst-registry.json
+bin/transition vst scan                 # run first: index plugin dirs into vst-registry.json
 bin/transition vst list [--all]
 bin/transition vst show ValhallaShimmer # inspects parameters on first view
 bin/transition vst search reverb
@@ -45,6 +45,8 @@ Without `-o`, `apply` writes `<input>_<preset>.wav` next to the input and `batch
 `presets/*.json`, validated against `presets/schema.json` on load. Format: [docs/preset-format.md](docs/preset-format.md).
 
 `"plugin"` effects resolve through `vst-registry.json` (machine-local, gitignored). `vst scan` scans `/Library/Audio/Plug-Ins/{VST3,Components}` and the same paths under `~`.
+
+`phaser_*` presets use built-in effects only. `shimmer_emerge` and `shimmer_wash` need the third-party ValhallaShimmer plugin installed and a prior `bin/transition vst scan`.
 
 ## Tests
 

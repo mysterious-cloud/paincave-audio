@@ -42,7 +42,7 @@ Presets are flat JSON files defining audio transitions. Each preset targets one 
 4. Crossfade at boundaries
 5. Replace target section in-place
 
-Result: same track length, less crossfade overlap (`crossfade_ms` per boundary).
+Result: track is shorter by `crossfade_ms` at each crossfaded boundary (one at file start/end; two for a head preset chained after a swell).
 
 ### `swell` — Reverse reverb build
 
@@ -76,7 +76,7 @@ Result: track grows by `capture_seconds` minus `crossfade_ms`. Original ending t
 
 Multiple presets are applied via CLI: `--preset phaser_head,shimmer_emerge`
 
-The engine tracks a `head_offset` (samples prepended by swells) so each preset's `target` references original file positions. Tail presets always work from the end, naturally unaffected by head prepends.
+The engine tracks a `head_offset` (samples prepended by swells) so each preset's `target` references original file positions. It advances by the full swell length, but the swell's crossfade overlaps the track by `crossfade_ms`, so a head preset chained after a swell starts `crossfade_ms` late. Tail presets always work from the end, naturally unaffected by head prepends.
 
 ## Effects Format
 
